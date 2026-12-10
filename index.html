@@ -865,6 +865,12 @@
         <p>I also hosted my personal database and have tools like Pi-hole and Unbound installed for increased privacy and use Tailscale to access it all remotely.</p>
       </div>
       <div class="project">
+      <h4>Katie's Kitchen (school project)</h4>
+      <p>A virtualized company network built in VMware, simulating an office, a factory and a remote worker across segmented networks behind custom Alpine and OPNsense routers.</p>
+      <p>It includes a Windows Server domain controller (AD, DNS, SMB shares), a DMZ nginx web server reverse-proxying a customer database (PostgreSQL) and a SketchForge 3D design app, and last, an ICS factory floor with OpenPLC and HMI.</p> 
+      <p>The project covers network segmentation with default-deny firewalls, automated restic backups with a retention policy, an internal PKI with signed HTTPS certificates, site-to-site and client-to-site VPNs encrypted through packet captures, and centralized security logging on a Wazuh SIEM.</p>
+      </div>
+      <div class="project">
         <h4>hn digest</h4>
         <p>A small GitHub Actions tool that turns Hacker News into a compact daily reads.</p>
         <p>Fetches the top front-page stories from the HN Algolia API, and uses Mistral chat API to generate highlights and summaries.</p>
