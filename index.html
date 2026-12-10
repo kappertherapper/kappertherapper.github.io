@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>kasper er sej</title>
 
 <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
@@ -15,6 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    --bar:30px;
+    --dock-h:72px;
     --lavender:#E9E1F7;
     --blush:#FBDEE6;
     --mint:#D9F2E6;
@@ -65,7 +67,7 @@
   html{ scroll-behavior:smooth; }
 
   body{
-    margin:0; padding:0; height:100vh; width:100vw;
+    margin:0; padding:0; height:100vh; height:100dvh; width:100%;
     overflow:hidden;
     font-family:var(--body-font);
     color:var(--ink);
@@ -217,6 +219,7 @@
     border:2px solid var(--ink); border-radius:18px;
     box-shadow:0 18px 40px var(--shadow);
     min-width:260px; display:none; flex-direction:column; z-index:10; overflow:hidden;
+    max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px);
   }
   .win.active{ z-index:2000; }
   .win.open{ display:flex; }
@@ -597,11 +600,91 @@
   html.hacker.leopard #spotlight-panel{ background:rgba(6,16,10,0.96); border-color:rgba(57,255,143,0.4); }
   html.leopard #spotlight-results{ border-top:1px solid rgba(255,255,255,0.12); }
 
-  @media (max-width:720px){
-    .win{ width:90vw !important; left:5vw !important; min-width:0; }
-    #icons{ right:0; left:0; align-content:flex-start; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; }
-    #icons-left{ left:0; right:0; align-content:flex-start; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; bottom:auto; top:auto; }
+  /* no sticky hover states on touch screens */
+  @media (hover:none){
+    html .pill:hover, html.leopard .pill:hover, html .link-row:hover, html .link-btn:hover{ transform:none; }
   }
+
+  /* ===== PHONE LAYOUT =====
+     icon grid acts as a home screen, windows open as full-screen apps, dock is the app switcher.
+     Keep this media query identical to MOBILE_MQ in the script. */
+  @media (max-width:720px), (max-height:500px) and (pointer:coarse){
+    :root{ --bar:44px; }
+    html{ -webkit-text-size-adjust:100%; }
+    html, body{ overscroll-behavior:none; }
+    *{ -webkit-tap-highlight-color:transparent; }
+
+    /* menu bar */
+    #menubar, html.leopard #menubar{ height:var(--bar); font-size:14px; }
+    .menu-item{ padding:0 11px; }
+    #menubar .right{ gap:6px; padding-right:6px; }
+    #spotlight{ padding:12px; }
+    .menu-item[data-menu="view"], .menu-item[data-menu="help"] .sep,
+    .menu-dropdown .row[data-open="shortcuts"], .icon[data-open="shortcuts"], .menu-dropdown .kbd{ display:none; }
+    .menu-dropdown, .menu-item.profile .menu-dropdown{
+      position:fixed; top:var(--bar); left:8px; right:auto;
+      min-width:min(260px, calc(100vw - 16px));
+    }
+    .menu-dropdown .row, html.leopard .menu-dropdown .row{ padding:13px 16px; font-size:14px; }
+
+    /* home screen */
+    #icons-left{ display:none; }
+    #icons{
+      display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:min-content;
+      align-content:start; justify-items:center; gap:14px 4px;
+      top:var(--bar); left:0; right:0;
+      bottom:calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
+      padding:24px 12px; overflow-y:auto;
+    }
+    .icon{ width:100%; max-width:84px; cursor:pointer; }
+    .icon .label{ font-size:12px; }
+    footer.sig{
+      position:absolute; left:0; right:0; margin:0; justify-content:center; z-index:1; pointer-events:none;
+      bottom:calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 4px);
+    }
+
+    /* windows = full-screen apps */
+    .win:not(.dialog){
+      left:0 !important; top:var(--bar) !important;
+      width:100% !important; min-width:0; max-height:none;
+      height:calc(100vh - var(--bar) - var(--dock-h) - env(safe-area-inset-bottom, 0px)) !important;
+      height:calc(100dvh - var(--bar) - var(--dock-h) - env(safe-area-inset-bottom, 0px)) !important;
+    }
+    html .win:not(.dialog), html.leopard .win:not(.dialog){ border-radius:0; border-left:0; border-right:0; }
+    .win:not(.dialog) .win-body{ flex:1 1 auto; min-height:0; padding:18px 16px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+    .win .resize-handle{ display:none; }
+
+    /* dialogs = centered cards */
+    .win.dialog{
+      left:50% !important; top:50% !important; transform:translate(-50%,-50%);
+      width:min(92vw, 340px) !important; height:auto !important; max-height:80dvh; min-width:0;
+    }
+
+    /* bigger touch targets in title bars */
+    .titlebar, html.leopard .titlebar{ height:44px; padding:0 12px; cursor:default; }
+    .titlebar .box{ width:26px; height:26px; margin-right:10px; }
+    .lights{ margin-right:10px; }
+    .light{ width:24px; height:24px; }
+    .light.min, .light.max{ display:none; }
+    .titlebar .title{ font-size:14px; padding-right:36px; }
+    html.leopard .titlebar .title{ padding-right:34px; }
+
+    /* dock = app switcher */
+    #dock{ left:8px; right:8px; transform:none; max-width:none; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); }
+    .dock-item{ padding:11px 14px; font-size:13px; }
+
+    /* forms and buttons (16px stops iOS from zooming into fields) */
+    .field input, .field textarea, .tr-col textarea{ font-size:16px; }
+    .btn{ min-height:44px; padding:11px 20px; font-size:14px; }
+    .tr-copy{ padding:7px 12px; font-size:0.74rem; }
+    .link-row{ padding:12px; }
+    .project-link{ padding:8px 0; }
+
+    /* iOS can't scroll PDFs inside an iframe, so only offer the buttons */
+    #win-cv iframe{ display:none; }
+    #win-cv .link-btn{ width:100%; justify-content:center; }
+  }
+  @media (max-width:400px){ #clock{ display:none; } }
 </style>
 </head>
 <body>
@@ -640,6 +723,7 @@
       </svg>
     </div>
     <div class="menu-dropdown">
+      <div class="row" id="toggle-theme">Dark Mode</div>
       <div class="row" id="toggle-hacker">Hacker Mode</div>
       <div class="sep"></div>
       <div class="row" id="restart-row">Restart</div>
@@ -977,6 +1061,18 @@
   function $all(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
 
   let zTop = 100;
+
+  /* ---------- PHONE LAYOUT SWITCH (keep in sync with the CSS media query) ---------- */
+  const MOBILE_MQ = "(max-width:720px), (max-height:500px) and (pointer:coarse)";
+  const mobileMQ = window.matchMedia(MOBILE_MQ);
+  function isMobile(){ return mobileMQ.matches; }
+  // crossing between phone and desktop layouts (e.g. rotating a tablet) needs a clean re-layout
+  if(mobileMQ.addEventListener) mobileMQ.addEventListener("change", ()=> location.reload());
+  // phone: merge both icon groups into one home-screen grid
+  if(isMobile()){
+    const mainIcons = $("#icons");
+    Array.from($("#icons-left").children).forEach(c=> mainIcons.appendChild(c));
+  }
   let activeWin = "about";
   const minimized = new Set();
 
@@ -1016,6 +1112,7 @@
   $("#zoom-out").addEventListener("click", ()=> setZoom(zoomLevel-0.1));
   $("#zoom-actual").addEventListener("click", ()=> setZoom(1));
   $("#toggle-hacker").addEventListener("click", toggleHacker);
+  $("#toggle-theme").addEventListener("click", ()=> setLeopard(!leopardOn()));
   $("#menu-contact-btn").addEventListener("click", ()=> openWin("contact"));
   $("#contact-send").addEventListener("click", ()=>{
     const name = $("#contact-name").value.trim();
@@ -1104,6 +1201,8 @@
   function setLeopard(on){
     document.documentElement.classList.toggle("leopard", on);
     $("#installer-label").textContent = on ? "Light Mode" : "Dark Mode";
+    const themeRow = $("#toggle-theme");
+    if(themeRow) themeRow.textContent = on ? "Light Mode" : "Dark Mode";
     try{ localStorage.setItem("kasper-leopard", on ? "1" : "0"); }catch(err){}
   }
   const installer = $("#icon-installer");
@@ -1114,8 +1213,11 @@
     }
     $all(".icon").forEach(i=>i.classList.remove("selected"));
     installer.classList.add("selected");
+    // no reliable double-tap on phones, so a single tap toggles the theme there
+    if(isMobile()) setLeopard(!leopardOn());
   });
   installer.addEventListener("dblclick", ()=>{
+    if(isMobile()) return;
     setLeopard(!leopardOn());
   });
   try{
@@ -1201,6 +1303,7 @@
     refreshDock();
   }
   function maximizeWin(name){
+    if(isMobile()) return;
     const win = $("#win-"+name);
     if(!win || !win.classList.contains("open")) return;
     if(win.dataset.maxed === "1"){
@@ -1219,7 +1322,7 @@
       win.style.left = pad+"px";
       win.style.top = (30+pad)+"px";
       win.style.width = "calc(100vw - "+(pad*2)+"px)";
-      win.style.height = "calc(100vh - "+(30+pad+bottomClear)+"px)";
+      win.style.height = "calc(100dvh - "+(30+pad+bottomClear)+"px)";
       win.dataset.maxed = "1";
     }
     focusWin(name);
@@ -1313,7 +1416,7 @@
       });
     });
   }
-  initIconDragging();
+  if(!isMobile()) initIconDragging();
 
   $all(".icon[data-open]").forEach(el=>{
     el.addEventListener("click", ()=>{
@@ -1356,6 +1459,7 @@
       offY = r2.height * fracY;
     }
     bar.addEventListener("mousedown", e=>{
+      if(isMobile()) return;
       if(e.target.classList.contains("box") || e.target.closest(".lights")) return;
       // note: do NOT clear dataset.maxed here — a double-click must still see
       // the maximized state so the second dblclick restores the original size
@@ -1367,6 +1471,7 @@
       e.preventDefault();
     });
     bar.addEventListener("touchstart", e=>{
+      if(isMobile()) return;
       const t = e.touches[0];
       dragging = true;
       const rect = win.getBoundingClientRect();
@@ -1567,6 +1672,8 @@
 
   /* ---------- INIT ---------- */
   focusWin("about");
+  // phone: start on the home screen (a #deep-link below still opens its window)
+  if(isMobile()) closeWin("about");
   // remember each window's original inline position/width so Reset Layout restores them
   $all(".win[data-x]").forEach(w=>{
     w.dataset.origLeft = w.style.left;

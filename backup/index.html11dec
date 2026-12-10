@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kasper er sej</title>
+
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lavender:#E9E1F7;
+    --blush:#FBDEE6;
+    --mint:#D9F2E6;
+    --butter:#FFF2C6;
+    --sky:#DCEBFB;
+    --plum:#4B3F63;
+    --plum-soft:#6E6086;
+    --periwinkle:#A9BEF5;
+    --white:#FFFDFB;
+
+    /* window chrome, driven from the palette above */
+    --chrome:#FFFDFB;
+    --chrome-stripe:#F1EBFB;
+    --ink:#4B3F63;
+    --ink-soft:#6E6086;
+    --accent:#A9BEF5;
+    --accent-strong:#7C99E8;
+    --paper:#FFFDFB;
+    --shadow: rgba(75,63,99,0.18);
+    --system-font:'Fredoka', sans-serif;
+    --body-font:'Quicksand', sans-serif;
+  }
+
+  html.hacker{
+    --lavender:#0d1410;
+    --blush:#0d1410;
+    --mint:#0d1410;
+    --butter:#0d1410;
+    --sky:#0d1410;
+    --plum:#39ff8f;
+    --plum-soft:#2fce74;
+    --periwinkle:#39ff8f;
+    --white:#0f1713;
+
+    --chrome:#0f1713;
+    --chrome-stripe:#132018;
+    --ink:#39ff8f;
+    --ink-soft:#2fce74;
+    --accent:#39ff8f;
+    --accent-strong:#1fae63;
+    --paper:#0c110d;
+    --shadow: rgba(57,255,143,0.25);
+    --system-font:'Space Mono', monospace;
+    --body-font:'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0; padding:0; height:100vh; width:100vw;
+    overflow:hidden;
+    font-family:var(--body-font);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, var(--blush) 0%, transparent 45%),
+      radial-gradient(circle at 85% 10%, var(--sky) 0%, transparent 40%),
+      radial-gradient(circle at 75% 80%, var(--mint) 0%, transparent 45%),
+      radial-gradient(circle at 10% 85%, var(--butter) 0%, transparent 40%),
+      var(--lavender);
+    background-attachment:fixed;
+    transition:background 0.4s ease, color 0.4s ease;
+  }
+  html.hacker body{ background: var(--lavender); }
+
+  a{ color:inherit; }
+
+  /* ===== floating clouds (hidden in hacker mode) ===== */
+  .cloud{
+    position:fixed; background:var(--white); border-radius:50%;
+    opacity:0.55; filter:blur(1px); z-index:0; animation:drift 22s ease-in-out infinite;
+    transition:opacity 0.3s ease;
+  }
+  html.hacker .cloud{ opacity:0; }
+  html.leopard .cloud{ display:none; }
+  .cloud::before, .cloud::after{ content:""; position:absolute; background:var(--white); border-radius:50%; }
+  .c1{ width:140px; height:60px; top:8%; left:6%; animation-duration:26s; }
+  .c1::before{ width:80px; height:80px; top:-40px; left:15px; }
+  .c1::after{ width:60px; height:60px; top:-25px; left:70px; }
+  .c2{ width:110px; height:46px; top:65%; left:82%; animation-duration:19s; animation-delay:2s; }
+  .c2::before{ width:60px; height:60px; top:-30px; left:10px; }
+  .c2::after{ width:46px; height:46px; top:-18px; left:55px; }
+  .c3{ width:90px; height:38px; top:30%; left:88%; animation-duration:24s; animation-delay:4s; opacity:0.4;}
+  .c3::before{ width:50px; height:50px; top:-25px; left:8px; }
+  .c3::after{ width:36px; height:36px; top:-14px; left:44px; }
+  .c4{ width:100px; height:42px; top:85%; left:12%; animation-duration:21s; animation-delay:1s; opacity:0.45;}
+  .c4::before{ width:55px; height:55px; top:-28px; left:8px; }
+  .c4::after{ width:40px; height:40px; top:-16px; left:48px; }
+  @keyframes drift{ 0%,100%{ transform:translateY(0) translateX(0);} 50%{ transform:translateY(-18px) translateX(12px);} }
+  @media (prefers-reduced-motion: reduce){ .cloud{ animation:none; } html{ scroll-behavior:auto; } }
+
+  h1,h2,h3{ font-family:var(--system-font); margin:0; font-weight:600; }
+
+  /* icons live OUTSIDE #desktop so the zoom transform never moves them */
+  #desktop{ position:relative; width:100%; height:100%; padding-top:30px; }
+
+  /* ===== aurora light streaks (Leopard wallpaper) ===== */
+  .streak{
+    position:fixed; z-index:0; pointer-events:none; border-radius:999px; display:none;
+    filter:blur(6px); opacity:0.5; transform:rotate(-24deg);
+    background:linear-gradient(90deg, transparent, rgba(180,200,255,0.6), transparent);
+  }
+  .s1{ width:60vw; height:22px; top:22%; left:15%; }
+  .s2{ width:40vw; height:14px; top:38%; left:45%; opacity:0.35; transform:rotate(-16deg); }
+  .s3{ width:45vw; height:10px; top:12%; left:40%; opacity:0.3; transform:rotate(-30deg); }
+  html.leopard .streak{ display:block; }
+  html.leopard.hacker .streak{ display:none; }
+
+  /* ===== MENU BAR ===== */
+  #menubar{
+    position:fixed; top:0; left:0; right:0; height:30px;
+    background:var(--chrome);
+    border-bottom:2px solid var(--ink);
+    display:flex; align-items:center;
+    z-index:5000; font-family:var(--system-font); font-size:13px;
+    user-select:none;
+  }
+  #menubar .brand{ padding:0 16px; height:100%; display:flex; align-items:center; gap:8px; font-weight:600; color:var(--ink); }
+  #menubar .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--accent-strong); }
+  .menu-item{ position:relative; padding:0 13px; height:100%; display:flex; align-items:center; cursor:pointer; color:var(--ink-soft); }
+  .menu-item:hover, .menu-item.open{ background:var(--accent); color:var(--white); }
+  html.hacker .menu-item:hover, html.hacker .menu-item.open{ color:#08120c; }
+  .menu-dropdown{
+    display:none; position:absolute; top:30px; left:0;
+    background:var(--chrome); border:2px solid var(--ink); border-radius:0 0 12px 12px;
+    min-width:210px; box-shadow:0 10px 24px var(--shadow); font-family:var(--body-font); font-size:13px; z-index:6000;
+    overflow:hidden;
+  }
+  .menu-item.open .menu-dropdown{ display:block; }
+  .menu-dropdown .row{ display:flex; justify-content:space-between; padding:9px 14px; color:var(--ink); cursor:pointer; }
+  .menu-dropdown .row:hover{ background:var(--accent); color:var(--white); }
+  html.hacker .menu-dropdown .row:hover{ color:#08120c; }
+  .menu-dropdown .sep{ height:1px; background:var(--chrome-stripe); margin:2px 0; }
+  .menu-dropdown .kbd{ opacity:0.55; margin-left:14px; font-size:11px; }
+  #menubar .right{ margin-left:auto; display:flex; align-items:center; gap:14px; padding-right:16px; }
+  #clock{ font-family:var(--system-font); font-size:12px; color:var(--ink-soft); }
+
+  #spotlight{ display:flex; align-items:center; cursor:pointer; color:var(--ink-soft); }
+  #spotlight:hover{ color:var(--accent-strong); }
+  html.leopard #spotlight{ color:#fff; }
+
+  /* ===== profile button (top right) ===== */
+  .menu-item.profile{ padding:0 12px; }
+  .menu-item.profile:hover, .menu-item.profile.open{ background:transparent; }
+  .profile-btn{
+    width:24px; height:24px;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.15s ease;
+  }
+  .menu-item.profile:hover .profile-btn, .menu-item.profile.open .profile-btn{ transform:scale(1.1); }
+  .menu-item.profile .menu-dropdown{ left:0; min-width:230px; }
+  .menu-item.profile .menu-dropdown .row.highlight{
+    background:var(--accent); color:var(--white); font-weight:600;
+  }
+  html.hacker .menu-item.profile .menu-dropdown .row.highlight{ color:#08120c; }
+
+  /* ===== DESKTOP ICONS ===== */
+  #icons, #icons-left{ position:absolute; z-index:1; }
+  #icons{
+    top:100px; right:0; bottom:0;
+    display:flex; flex-direction:column; flex-wrap:wrap; align-content:flex-end;
+    gap:4px; padding:20px;
+  }
+  #icons-left{
+    top:200px; left:0; bottom:0;
+    display:flex; flex-direction:column; flex-wrap:wrap; align-content:flex-start;
+    gap:4px; padding:20px;
+  }
+  .icon{ width:96px; padding:10px 4px; text-align:center; cursor:grab; user-select:none; border-radius:14px; }
+  .icon.dragging{ cursor:grabbing; opacity:0.85; }
+  .icon:hover{ background:rgba(255,255,255,0.35); }
+  html.hacker .icon:hover{ background:rgba(57,255,143,0.08); }
+  .icon.selected{ background:rgba(255,255,255,0.55); }
+  html.hacker .icon.selected{ background:rgba(57,255,143,0.14); }
+  html.leopard .icon:hover{ background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); }
+  html.leopard .icon.selected{ background:rgba(90,140,230,0.35); border-color:rgba(255,255,255,0.35); }
+  .icon .glyph{
+    width:52px; height:44px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center;
+    font-size:28px; border-radius:16px; color:#fff;
+    box-shadow:0 6px 14px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  html.leopard .icon .glyph{
+    height:52px; border-radius:12px;
+    box-shadow:0 3px 8px rgba(0,5,25,0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .icon .label{ font-family:var(--system-font); font-size:11px; color:var(--ink); font-weight:600; line-height:1.3; }
+  html.leopard .icon .label{ color:#fff; text-shadow:0 1px 3px rgba(0,5,25,0.85); }
+
+  /* icon tile colors: same colorful gradients in both modes */
+  .tile-a{ background:linear-gradient(180deg,#7ec3f5,#3d7ec9); }
+  .tile-b{ background:linear-gradient(180deg,#a8e37c,#4ca323); }
+  .tile-c{ background:linear-gradient(180deg,#f7a97c,#dd6a24); }
+  .tile-d{ background:linear-gradient(180deg,#c8b4f7,#7c5cd0); }
+  .tile-e{ background:linear-gradient(180deg,#f7d77c,#d9a41c); }
+  .tile-f{ background:linear-gradient(180deg,#f5b0b8,#d34a5e); }
+
+  /* ===== WINDOWS ===== */
+  .win{
+    position:absolute; background:var(--chrome);
+    border:2px solid var(--ink); border-radius:18px;
+    box-shadow:0 18px 40px var(--shadow);
+    min-width:260px; display:none; flex-direction:column; z-index:10; overflow:hidden;
+  }
+  .win.active{ z-index:2000; }
+  .win.open{ display:flex; }
+  .titlebar{
+    height:30px; flex:0 0 auto; display:flex; align-items:center; padding:0 10px;
+    background:var(--chrome-stripe); border-bottom:2px solid var(--ink); cursor:move; user-select:none;
+  }
+  .win:not(.active) .titlebar{ opacity:0.75; }
+  .titlebar .box{ width:13px; height:13px; border-radius:50%; background:var(--accent); margin-right:8px; flex:0 0 auto; cursor:pointer; border:1.5px solid var(--ink); }
+  .titlebar .box:hover{ background:var(--accent-strong); }
+  .titlebar .title{ flex:1; text-align:center; font-family:var(--system-font); font-size:12px; padding-right:21px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); }
+  .win-body{ padding:20px; overflow:auto; background:var(--paper); font-size:14px; line-height:1.65; }
+  .win .resize-handle{
+    position:absolute; right:2px; bottom:2px; width:14px; height:14px; cursor:nwse-resize;
+    background: linear-gradient(135deg, transparent 0 40%, var(--ink-soft) 40% 55%, transparent 55% 60%, var(--ink-soft) 60% 75%, transparent 75% 80%, var(--ink-soft) 80% 95%, transparent 95%);
+    opacity:0.5;
+  }
+
+  /* traffic lights (Leopard mode only) */
+  .lights{ display:none; gap:6px; margin-right:8px; align-items:center; flex:0 0 auto; }
+  html.leopard .lights{ display:flex; }
+  .light{
+    width:12px; height:12px; border-radius:50%; cursor:pointer;
+    border:1px solid rgba(0,0,0,0.35);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.55), 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .light:hover{ filter:brightness(1.15); }
+  .light.close{ background: radial-gradient(circle at 32% 28%, #fda39c, #e0271f 65%); }
+  .light.min{ background: radial-gradient(circle at 32% 28%, #ffe1a0, #f2a71c 65%); }
+  .light.max{ background: radial-gradient(circle at 32% 28%, #b9ec93, #59a821 65%); }
+  html.leopard .titlebar .box{ display:none; }
+  html.leopard .titlebar .title{ padding-right:48px; }
+  html.hacker.leopard .titlebar .title{ text-shadow:none; }
+
+  .badge{ display:inline-block; background:var(--white); padding:6px 16px; border-radius:999px; font-size:0.82rem; font-weight:600; color:var(--ink-soft); box-shadow:0 6px 16px var(--shadow); margin-bottom:16px; }
+  .avatar{ width:112px; height:112px; margin:0 auto 16px; position:relative; }
+  .avatar img{
+    width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;
+    border:3px solid var(--accent); box-shadow:0 8px 20px var(--shadow);
+  }
+  .avatar-fallback{ display:none; }
+  .avatar.noimg img{ display:none; }
+  .avatar.noimg .avatar-fallback{
+    display:flex; width:100%; height:100%; border-radius:50%;
+    align-items:center; justify-content:center;
+    background:var(--accent); color:var(--white);
+    font-family:var(--system-font); font-weight:700; font-size:2rem;
+    border:3px solid var(--accent-strong); box-shadow:0 8px 20px var(--shadow);
+  }
+  .hero-name{ font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.2; }
+  .sub{ margin-top:10px; font-size:1.02rem; color:var(--ink-soft); line-height:1.6; }
+
+  .pills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .pill{ background:var(--white); padding:9px 16px; border-radius:999px; font-size:0.9rem; font-weight:600; color:var(--ink); box-shadow:0 4px 12px var(--shadow); transition:transform 0.2s ease, box-shadow 0.2s ease; display:inline-flex; align-items:center; gap:6px; }
+  .pill:hover{ transform:translateY(-3px) rotate(-1deg); box-shadow:0 8px 18px var(--shadow); }
+  .pill.p1{ background:var(--blush); } .pill.p2{ background:var(--mint); } .pill.p3{ background:var(--sky); }
+  .pill.p4{ background:var(--butter); } .pill.p5{ background:var(--lavender); }
+  html.hacker .pill{ background:var(--paper); border:1px solid var(--ink-soft); }
+  /* dark mode keeps the light-mode pastel pill colors, with plum text so they stay readable */
+  html.leopard .pill{ color:#4B3F63; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
+  html.leopard .pill:hover{ transform:translateY(-2px); }
+
+  .project{ padding:14px 0; border-bottom:1px dashed var(--chrome-stripe); }
+  .project:last-child{ border-bottom:none; }
+  .project h4{ font-family:var(--system-font); font-size:1rem; margin-bottom:4px; }
+  .project p{ margin:0; color:var(--ink-soft); font-size:0.94rem; }
+  .project .tag{ display:inline-block; font-size:0.7rem; font-weight:700; background:var(--mint); color:var(--ink); padding:2px 10px; border-radius:999px; margin-top:6px; }
+  html.leopard .project .tag{ background:var(--white); border:1px solid #55585e; }
+  .project-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px;
+    font-family:var(--system-font); font-size:0.8rem; font-weight:600; color:var(--accent-strong);
+    text-decoration:none;
+  }
+  .project-link:hover{ text-decoration:underline; }
+
+  .links{ display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; }
+  .link-btn{
+    text-decoration:none; background:var(--white); padding:12px 22px; border-radius:16px;
+    font-family:var(--system-font); font-weight:500; font-size:0.95rem; color:var(--ink);
+    box-shadow:0 8px 18px var(--shadow); transition:transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease;
+    display:inline-flex; align-items:center; gap:8px; border:2px solid transparent;
+  }
+  .link-btn:hover{ transform:translateY(-3px) scale(1.02); border-color:var(--accent); }
+
+  /* ===== links window cards ===== */
+  .link-list{ display:flex; flex-direction:column; gap:10px; margin-top:0; }
+  .link-row{
+    display:flex; align-items:center; gap:12px; text-decoration:none;
+    background:var(--white); padding:10px 12px; border-radius:14px;
+    border:2px solid transparent; box-shadow:0 4px 12px var(--shadow);
+    transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .link-row:hover{ transform:translateY(-2px); box-shadow:0 8px 18px var(--shadow); border-color:var(--accent); }
+  .link-ico{
+    width:38px; height:38px; border-radius:11px; flex:0 0 auto; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .link-ico.gh{ background:linear-gradient(180deg,#5c6370,#24292f); }
+  .link-ico.li{ background:linear-gradient(180deg,#4ca0f5,#0a66c2); }
+  .link-ico.ig{ background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+  .link-ico.ml{ background:linear-gradient(180deg,#f7a97c,#dd6a24); }
+  .link-ico.thm{ background:linear-gradient(180deg,#3d6fd6,#212c4f); }
+  .link-txt{ display:flex; flex-direction:column; min-width:0; flex:1; }
+  .link-name{ font-family:var(--system-font); font-weight:600; font-size:0.95rem; color:var(--ink); }
+  .link-handle{ font-size:0.78rem; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .link-arrow{ color:var(--ink-soft); flex:0 0 auto; opacity:0.6; transition:opacity 0.15s ease, transform 0.15s ease, color 0.15s ease; }
+  .link-row:hover .link-arrow{ opacity:1; transform:translate(2px,-2px); color:var(--accent-strong); }
+  html.leopard .link-row{ background:var(--white); border:1px solid #55585e; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,0.35); }
+  html.leopard .link-row:hover{ border-color:#5b9af0; box-shadow:0 4px 12px rgba(0,0,0,0.45); }
+  html.hacker .link-row{ background:var(--paper); border:1px solid var(--ink-soft); box-shadow:none; }
+  html.hacker.leopard .link-row{ background:var(--paper); border:1px solid var(--ink-soft); box-shadow:none; }
+
+  .btn{
+    font-family:var(--system-font); font-size:12px; font-weight:600;
+    background:var(--accent); color:var(--white); border:none; border-radius:12px;
+    padding:9px 18px; cursor:pointer; box-shadow:0 6px 14px var(--shadow);
+  }
+  html.hacker .btn{ color:#08120c; }
+  .btn:hover{ filter:brightness(1.05); }
+  .btn.ghost{ background:var(--white); color:var(--ink); }
+  html.leopard .btn{
+    background:linear-gradient(180deg,#5b9af0,#2f68c4); color:#fff; border:1px solid #234f96; border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,5,25,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  html.hacker.leopard .btn{ background:linear-gradient(180deg,#1fae63,#0d6e3a); color:#04120a; border-color:#0d6e3a; }
+  html.leopard .btn.ghost{ background:var(--paper); color:var(--ink); border:1px solid rgba(120,130,150,0.5); }
+
+  .field{ margin-bottom:12px; display:flex; flex-direction:column; gap:5px; }
+  .field label{ font-family:var(--system-font); font-size:0.72rem; letter-spacing:0.03em; color:var(--ink-soft); }
+  .field input, .field textarea{
+    font-family:var(--body-font); font-size:0.92rem; padding:9px 12px;
+    border:1.5px solid var(--chrome-stripe); border-radius:10px; background:var(--white); color:var(--ink);
+    resize:vertical;
+  }
+  html.leopard .field input, html.leopard .field textarea{ background:#1e2024; border-radius:7px; border-color:#55585e; box-shadow:inset 0 1px 3px rgba(0,0,0,0.35); }
+  .field input:focus, .field textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  #win-contact .field label{ font-size:0.85rem; letter-spacing:0; font-weight:600; color:var(--ink); }
+
+  .dialog-icon{ font-size:30px; margin-bottom:8px; text-align:center; }
+  .win.dialog .win-body{ text-align:center; }
+  .dialog-actions{ display:flex; gap:10px; justify-content:center; margin-top:16px; }
+
+  footer.sig{ margin-top:6px; color:var(--ink-soft); font-size:0.85rem; opacity:0.85; display:inline-flex; align-items:center; gap:5px; }
+  footer.sig .heart{ color:#f2a8b8; }
+  html.hacker footer.sig .heart{ color:var(--ink); }
+
+  ::-webkit-scrollbar{ width:14px; height:14px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background:var(--accent); border-radius:8px; border:3px solid var(--chrome); }
+
+  /* ===== DARK MODE (Leopard) ===== */
+  html.leopard{
+    --chrome:#2e3136;
+    --chrome-stripe:#41444a;
+    --ink:#e8e9ec;
+    --ink-soft:#a8adb8;
+    --accent:#5b9af0;
+    --accent-strong:#8ab4f8;
+    --paper:#26282c;
+    --white:#3a3d42;
+    --shadow: rgba(0,0,0,0.55);
+    --system-font:"Lucida Grande","Lucida Sans Unicode","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --body-font:"Lucida Grande","Lucida Sans Unicode","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  html.leopard body{
+    background:
+      radial-gradient(ellipse 90% 70% at 68% 18%, rgba(122,82,214,0.55) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 60% at 20% 78%, rgba(38,140,206,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 70%, rgba(196,90,160,0.35) 0%, transparent 55%),
+      linear-gradient(180deg, #060d2e 0%, #0b1a45 45%, #07102f 100%);
+  }
+  html.hacker.leopard body{
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 20%, rgba(57,255,143,0.10) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, rgba(57,255,143,0.05) 0px, rgba(57,255,143,0.05) 1px, transparent 1px, transparent 3px),
+      linear-gradient(180deg, #050b07 0%, #0a140e 60%, #050b07 100%);
+  }
+  html.leopard #menubar{
+    height:26px; font-size:13px;
+    background:rgba(10,14,22,0.45);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    border-bottom:none;
+  }
+  html.hacker.leopard #menubar{ background:rgba(4,12,7,0.72); }
+  html.leopard #menubar .brand, html.leopard .menu-item, html.leopard #clock{
+    color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.45);
+  }
+  html.hacker.leopard #menubar .brand, html.hacker.leopard .menu-item, html.hacker.leopard #clock{ color:#39ff8f; }
+  html.leopard .menu-item:hover, html.leopard .menu-item.open{ background:rgba(80,130,220,0.75); color:#fff; }
+  html.hacker.leopard .menu-item:hover, html.hacker.leopard .menu-item.open{ background:rgba(57,255,143,0.22); color:#39ff8f; }
+  html.leopard .menu-item.profile:hover, html.leopard .menu-item.profile.open{ background:transparent; color:#fff; }
+  html.leopard .menu-dropdown{
+    background:rgba(38,41,46,0.95);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border:1px solid rgba(0,0,0,0.55); border-radius:8px;
+    box-shadow:0 14px 34px rgba(0,0,0,0.6); padding:4px;
+  }
+  html.hacker.leopard .menu-dropdown{ background:rgba(6,16,10,0.94); border-color:rgba(57,255,143,0.4); }
+  html.leopard .menu-dropdown .row{ color:var(--ink); padding:5px 10px; border-radius:5px; text-shadow:none; }
+  html.leopard .menu-dropdown .row:hover{ background:linear-gradient(180deg,#5b9af0,#2f68c4); color:#fff; }
+  html.hacker.leopard .menu-dropdown .row{ color:#39ff8f; }
+  html.hacker.leopard .menu-dropdown .row:hover{ background:linear-gradient(180deg,#1fae63,#0d6e3a); color:#04120a; }
+  html.leopard .menu-dropdown .sep{ background:rgba(255,255,255,0.12); margin:4px 8px; }
+  html.leopard .menu-item.profile .menu-dropdown .row.highlight{ background:linear-gradient(180deg,#5b9af0,#2f68c4); color:#fff; }
+  html.leopard #menubar .brand .dot{ display:none; }
+
+  html.leopard .win{
+    background:linear-gradient(180deg,#3d4045,#2e3136);
+    border:1px solid rgba(0,0,0,0.65); border-radius:10px 10px 6px 6px;
+    box-shadow:0 22px 50px rgba(0,5,25,0.65), 0 2px 8px rgba(0,0,0,0.45);
+  }
+  html.hacker.leopard .win{
+    background:linear-gradient(180deg,#0e1613,#0a100d);
+    border-color:rgba(57,255,143,0.5);
+    box-shadow:0 22px 50px rgba(0,20,8,0.8), 0 0 12px rgba(57,255,143,0.15);
+  }
+  html.leopard .titlebar{
+    height:28px;
+    background:linear-gradient(180deg,#4b4e54 0%,#41454b 48%,#383b41 100%);
+    border-bottom:1px solid rgba(0,0,0,0.55);
+  }
+  html.hacker.leopard .titlebar{ background:linear-gradient(180deg,#12291c,#0b1a12); border-bottom-color:rgba(57,255,143,0.4); }
+  html.leopard .win:not(.active) .titlebar{ filter:opacity(0.75); }
+  html.leopard .titlebar .title{ color:var(--ink); text-shadow:0 1px 1px rgba(0,0,0,0.6); }
+  html.leopard .badge{ background:var(--white); border:1px solid #55585e; color:var(--ink-soft); box-shadow:none; }
+  html.leopard .link-btn{ border:1px solid #55585e; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,0.35); }
+  html.leopard .link-btn:hover{ border-color:#5b9af0; }
+  html.leopard #icon-installer .glyph{ background:linear-gradient(180deg,#7ce8dc,#1fae9c); }
+
+  /* install icon: moon in light mode, sun in dark mode */
+  #icon-installer .sun{ display:none; }
+  html.leopard #icon-installer .moon{ display:none; }
+  html.leopard #icon-installer .sun{ display:block; }
+
+  /* ===== HACKER MODE + DARK MODE =====
+     html.leopard is defined later than html.hacker, so its variables used to win
+     when both modes were on, leaving a blue/gray mix instead of the green terminal
+     look. This block restores the full hacker palette with higher specificity. */
+  html.hacker.leopard{
+    --lavender:#0d1410;
+    --blush:#0d1410;
+    --mint:#0d1410;
+    --butter:#0d1410;
+    --sky:#0d1410;
+    --plum:#39ff8f;
+    --plum-soft:#2fce74;
+    --periwinkle:#39ff8f;
+    --white:#0f1713;
+
+    --chrome:#0f1713;
+    --chrome-stripe:#132018;
+    --ink:#39ff8f;
+    --ink-soft:#2fce74;
+    --accent:#39ff8f;
+    --accent-strong:#1fae63;
+    --paper:#0c110d;
+    --shadow: rgba(57,255,143,0.25);
+    --system-font:'Space Mono', monospace;
+    --body-font:'Space Mono', monospace;
+  }
+  /* components that dark mode restyles with hardcoded colors get the terminal look back */
+  html.hacker.leopard .pill{ background:var(--paper); border:1px solid var(--ink-soft); box-shadow:none; color:var(--ink); }
+  html.hacker.leopard .badge{ background:var(--paper); border:1px solid var(--ink-soft); color:var(--ink-soft); box-shadow:none; }
+  html.hacker.leopard .field input, html.hacker.leopard .field textarea{
+    background:var(--paper); border:1px solid var(--ink-soft); box-shadow:none; border-radius:6px;
+  }
+  html.hacker.leopard .btn.ghost{ background:var(--paper); color:var(--ink); border:1px solid var(--ink-soft); }
+  html.hacker.leopard .project .tag{ background:var(--paper); border:1px solid var(--ink-soft); color:var(--ink); }
+  html.hacker.leopard .link-btn{ background:var(--paper); border:1px solid var(--ink-soft); }
+  html.hacker.leopard .icon .label{ color:#39ff8f; text-shadow:none; }
+  html.hacker.leopard .icon.selected{ background:rgba(57,255,143,0.18); border-color:rgba(57,255,143,0.5); }
+  html.hacker.leopard .avatar img{ border-color:var(--accent); }
+  html.hacker.leopard .avatar.noimg .avatar-fallback{ border-color:var(--accent-strong); }
+
+  /* ===== SHORTCUTS EXPLAINER ===== */
+  .kb-row{ display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px dashed var(--chrome-stripe); }
+  .kb-row:last-child{ border-bottom:none; }
+  .kb-keys{ display:flex; gap:4px; flex:0 0 auto; }
+  .kb-key{
+    font-family:var(--system-font); font-size:0.72rem; font-weight:600;
+    background:var(--white); color:var(--ink); border:1.5px solid var(--chrome-stripe);
+    border-bottom-width:3px; border-radius:7px; padding:3px 8px; min-width:24px; text-align:center;
+  }
+  html.hacker .kb-key{ background:var(--paper); border-color:var(--ink-soft); }
+  html.leopard .kb-key{ background:var(--paper); border-color:#55585e; border-radius:6px; box-shadow:inset 0 1px 2px rgba(0,0,0,0.3); }
+  .kb-desc{ color:var(--ink-soft); font-size:0.86rem; line-height:1.45; }
+
+  /* ===== TRANSLATE ===== */
+  .tr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .tr-col{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .tr-head{ display:flex; justify-content:space-between; align-items:center; height:26px; }
+  .tr-lang{ font-family:var(--system-font); font-size:0.72rem; letter-spacing:0.04em; color:var(--ink-soft); font-weight:600; }
+  .tr-col textarea{
+    font-family:var(--body-font); font-size:0.92rem; line-height:1.5;
+    padding:9px 12px; width:100%; height:132px; resize:vertical;
+    border:1.5px solid var(--chrome-stripe); border-radius:10px;
+    background:var(--white); color:var(--ink);
+  }
+  html.hacker .tr-col textarea{ background:var(--paper); border-color:var(--ink-soft); border-radius:6px; box-shadow:none; }
+  html.leopard .tr-col textarea{ background:#1e2024; border-radius:7px; border-color:#55585e; box-shadow:inset 0 1px 3px rgba(0,0,0,0.35); }
+  .tr-count{ font-size:0.66rem; color:var(--ink-soft); opacity:0.75; }
+  .tr-copy{
+    font-family:var(--system-font); font-size:0.66rem; font-weight:600;
+    background:var(--white); color:var(--ink-soft); border:1.5px solid var(--chrome-stripe);
+    border-radius:999px; padding:3px 10px; cursor:pointer;
+  }
+  .tr-copy:hover{ color:var(--ink); border-color:var(--accent); }
+  .tr-done{ border-color:var(--accent-strong); color:var(--accent-strong); }
+  html.hacker .tr-copy{ background:var(--paper); border-color:var(--ink-soft); }
+  html.leopard .tr-copy{ background:var(--paper); border-color:#55585e; border-radius:6px; }
+  @media (max-width:560px){ .tr-grid{ grid-template-columns:1fr; } }
+
+  /* ===== DOCK ===== */
+  #dock{
+    position:fixed; left:50%; bottom:8px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:2px; max-width:96vw; overflow-x:auto;
+    background:var(--chrome); border:2px solid var(--ink); border-radius:16px;
+    box-shadow:0 10px 26px var(--shadow);
+    padding:6px 8px; z-index:4500; font-family:var(--system-font); font-size:12px;
+  }
+  #dock:empty{ display:none; }
+  .dock-item{
+    display:flex; align-items:center; gap:7px; padding:7px 12px; border-radius:10px;
+    cursor:pointer; color:var(--ink); user-select:none; white-space:nowrap; flex:0 0 auto;
+  }
+  .dock-item:hover{ background:var(--accent); color:var(--white); }
+  html.hacker .dock-item:hover{ color:#08120c; }
+  .dock-item.active{ background:var(--chrome-stripe); }
+  .dock-dot{ width:7px; height:7px; border-radius:50%; background:var(--accent-strong); flex:0 0 auto; }
+  .dock-item.minned .dock-dot{ background:transparent; border:1.5px solid var(--ink-soft); }
+  html.leopard #dock{
+    background:rgba(38,41,46,0.85); border:1px solid rgba(0,0,0,0.55); border-radius:12px;
+    backdrop-filter:blur(14px) saturate(1.5); -webkit-backdrop-filter:blur(14px) saturate(1.5);
+    box-shadow:0 14px 30px rgba(0,5,25,0.6);
+  }
+  html.hacker.leopard #dock{ background:rgba(6,16,10,0.9); border-color:rgba(57,255,143,0.4); }
+  html.leopard .dock-item:hover{ background:linear-gradient(180deg,#5b9af0,#2f68c4); color:#fff; }
+  html.hacker.leopard .dock-item:hover{ background:linear-gradient(180deg,#1fae63,#0d6e3a); color:#04120a; }
+
+  /* ===== SPOTLIGHT OVERLAY ===== */
+  #spotlight-overlay{
+    display:none; position:fixed; inset:0; z-index:7000;
+    background:rgba(75,63,99,0.25);
+    align-items:flex-start; justify-content:center; padding-top:14vh;
+  }
+  #spotlight-overlay.open{ display:flex; }
+  html.leopard #spotlight-overlay, html.hacker.leopard #spotlight-overlay{ background:rgba(0,0,0,0.45); }
+  #spotlight-panel{
+    width:min(560px, 92vw); background:var(--chrome); border:2px solid var(--ink);
+    border-radius:16px; box-shadow:0 24px 60px var(--shadow); overflow:hidden;
+  }
+  #spotlight-head{ display:flex; align-items:center; gap:10px; padding:14px 16px; }
+  #spotlight-head svg{ flex:0 0 auto; }
+  #spotlight-input{
+    flex:1; border:none; background:transparent; color:var(--ink);
+    font-family:var(--system-font); font-size:16px; outline:none; min-width:0;
+  }
+  #spotlight-input::placeholder{ color:var(--ink-soft); opacity:0.7; }
+  #spotlight-hint{ font-size:0.66rem; color:var(--ink-soft); border:1px solid var(--chrome-stripe); padding:2px 7px; border-radius:6px; flex:0 0 auto; }
+  #spotlight-results{ display:none; max-height:42vh; overflow:auto; border-top:2px solid var(--chrome-stripe); }
+  #spotlight-results.has{ display:block; }
+  .spot-row{ display:flex; align-items:center; gap:10px; padding:10px 16px; cursor:pointer; color:var(--ink); font-size:0.9rem; }
+  .spot-row .spot-label{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .spot-row:hover, .spot-row.sel{ background:var(--accent); color:var(--white); }
+  html.hacker .spot-row:hover, html.hacker .spot-row.sel{ color:#08120c; }
+  html.leopard .spot-row:hover, html.leopard .spot-row.sel{ background:linear-gradient(180deg,#5b9af0,#2f68c4); color:#fff; }
+  html.hacker.leopard .spot-row:hover, html.hacker.leopard .spot-row.sel{ background:linear-gradient(180deg,#1fae63,#0d6e3a); color:#04120a; }
+  .spot-row .spot-kind{ margin-left:auto; flex:0 0 auto; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); }
+  .spot-row:hover .spot-kind, .spot-row.sel .spot-kind{ color:inherit; opacity:0.85; }
+  .spot-empty{ padding:12px 16px; color:var(--ink-soft); font-size:0.85rem; }
+  html.leopard #spotlight-panel{
+    background:rgba(38,41,46,0.97); border:1px solid rgba(0,0,0,0.6); border-radius:10px;
+    backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  }
+  html.hacker.leopard #spotlight-panel{ background:rgba(6,16,10,0.96); border-color:rgba(57,255,143,0.4); }
+  html.leopard #spotlight-results{ border-top:1px solid rgba(255,255,255,0.12); }
+
+  @media (max-width:720px){
+    .win{ width:90vw !important; left:5vw !important; min-width:0; }
+    #icons{ right:0; left:0; align-content:flex-start; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; }
+    #icons-left{ left:0; right:0; align-content:flex-start; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; bottom:auto; top:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="cloud c4"></div>
+
+<div class="streak s1"></div>
+<div class="streak s2"></div>
+<div class="streak s3"></div>
+
+<div id="menubar">
+  <div class="menu-item profile" data-menu="profile">
+    <div class="profile-btn">
+      <svg width="17" height="19" viewBox="0 0 100 110" aria-hidden="true">
+        <defs>
+          <linearGradient id="pearBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8d867"/>
+            <stop offset="0.55" stop-color="#7bbd48"/>
+            <stop offset="1" stop-color="#4e9a2e"/>
+          </linearGradient>
+          <linearGradient id="pearLeaf" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#7fc94a"/>
+            <stop offset="1" stop-color="#4e9a2e"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(14 50 60)">
+          <path d="M52.5 7.5C50 1.5 41 -0.5 33 2 36.5 9.5 46 11 52.5 7.5Z" fill="url(#pearLeaf)"/>
+          <path d="M50.5 7C46 6 40.5 4.5 36 3.5" stroke="#3e7d22" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path d="M50 16C49.5 12 51.5 9.5 56 7" stroke="#8a5a2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M50 13.5C45 13.5 38 15 38 22 38 30 40 36 36 46 26 52 22 60 22 72 22 88 34 98 50 98 66 98 78 88 78 72 78 60 74 52 64 46 60 36 62 30 62 22 62 15 55 13.5 50 13.5Z" fill="url(#pearBody)"/>
+          <ellipse cx="37" cy="48" rx="5" ry="11" fill="rgba(255,255,255,0.35)" transform="rotate(-14 37 48)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="menu-dropdown">
+      <div class="row" id="toggle-hacker">Hacker Mode</div>
+      <div class="sep"></div>
+      <div class="row" id="restart-row">Restart</div>
+      <div class="row" id="shutdown-row">Shut Down</div>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="file">File
+    <div class="menu-dropdown">
+      <div class="row" id="new-text-window">Open Text Window… <span class="kbd">T</span></div>
+      <div class="row" data-close-active="1">Close Window <span class="kbd">W</span></div>
+      <div class="row" id="close-all">Close All Windows</div>
+      <div class="sep"></div>
+      <div class="row" id="quit-row">Quit</div>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="view">View
+    <div class="menu-dropdown">
+      <div class="row" id="reset-layout">Reset Window Layout</div>
+      <div class="sep"></div>
+      <div class="row" id="zoom-in">Zoom In <span class="kbd">+</span></div>
+      <div class="row" id="zoom-out">Zoom Out <span class="kbd">-</span></div>
+      <div class="row" id="zoom-actual">Actual Size <span class="kbd">0</span></div>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="help">Help
+    <div class="menu-dropdown">
+      <div class="row" data-open="shortcuts">Keyboard Shortcuts</div>
+      <div class="sep"></div>
+      <div class="row" data-open="socials">Socials</div>
+    </div>
+  </div>
+  <div class="menu-item" id="menu-contact-btn">Contact</div>
+  <div class="right">
+    <div id="spotlight" title="Spotlight (Cmd/Ctrl+K)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span id="clock">--:--</span>
+  </div>
+</div>
+
+<!-- desktop icons: outside #desktop so zooming never moves them -->
+<div id="icons">
+  <div class="icon" data-open="about"><div class="glyph tile-a"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><circle cx="15" cy="10" r="1.4" fill="currentColor"/><path d="M8.5 15c1.2 1.2 5.8 1.2 7 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="label">About Me</div></div>
+  <div class="icon" data-open="skills"><div class="glyph tile-b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5a4.2 4.2 0 0 0-5.6 5.4L3.8 15a1.8 1.8 0 0 0 2.5 2.5l5.1-5.1a4.2 4.2 0 0 0 5.4-5.6l-2.6 2.6-2.4-.8-.8-2.4 2.5-2.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="label">Skills</div></div>
+  <div class="icon" data-open="projects"><div class="glyph tile-c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M7 9l3 2.5L7 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 15h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="label">Projects</div></div>
+  <div class="icon" data-open="links"><div class="glyph tile-d"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9.5 14.5 14.5 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 6.5 13.8 4.7a3.9 3.9 0 0 1 5.5 5.5l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.5l-1.8 1.8a3.9 3.9 0 0 1-5.5-5.5l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="label">Links</div></div>
+  <div class="icon" data-open="cv"><div class="glyph tile-e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 15.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="label">CV</div></div>
+</div>
+<div id="icons-left">
+  <div class="icon" id="icon-installer"><div class="glyph tile-f"><svg class="moon" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="label" id="installer-label">Dark Mode</div></div>
+  <div class="icon" data-open="translate"><div class="glyph tile-c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="label">Translate</div></div>
+  <div class="icon" data-open="warning"><div class="glyph tile-e"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M6 7l1 12.5h10L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" stroke="currentColor" stroke-width="1.8"/><path d="M10.3 10.5v5.5M13.7 10.5v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="label">Trash</div></div>
+  <div class="icon" data-open="shortcuts"><div class="glyph tile-d"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 12.5h.01M9.5 12.5h.01M13 12.5h.01M16.5 12.5h.01M8 15.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="label">Shortcuts</div></div>
+</div>
+
+<div id="desktop">
+
+  <!-- ABOUT WINDOW -->
+  <div class="win open" id="win-about" data-x="6" data-y="10" style="left:16%; top:10%; width:440px;">
+    <div class="titlebar"><div class="box" data-close="about"></div><div class="lights"><div class="light close" data-close="about"></div><div class="light min" data-min="about"></div><div class="light max" data-max="about"></div></div><div class="title">About Me</div></div>
+    <div class="win-body">
+      <div class="avatar"><img src="profil.jpg" alt="Kasper" onerror="this.parentElement.classList.add('noimg')"><span class="avatar-fallback">KJ</span></div>
+      <h1 class="hero-name" style="text-align:center;">Hi, I'm Kasper</h1>
+      <p class="sub">Computer science grad turned security nerd.</p>
+      <p class="sub">After studying computer science at EAAA in Aarhus, spending my time somewhere between building things, learning objects, breaking stuff, the curiosity for cybersecurity became too big.</p>
+      <p class="sub">So I found a passion in cybersecurity and now, i’m giving my everything to try and learn all about it.</p>
+      <p class="sub">The balance between offense and defense and understanding the critical part of protecting what can be exploited.</p>
+      <span class="pill p1">📍 Aarhus, Denmark</span>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- SKILLS WINDOW -->
+  <div class="win" id="win-skills" data-x="48" data-y="14" style="left:48%; top:14%; width:480px;">
+    <div class="titlebar"><div class="box" data-close="skills"></div><div class="lights"><div class="light close" data-close="skills"></div><div class="light min" data-min="skills"></div><div class="light max" data-max="skills"></div></div><div class="title">Skills</div></div>
+    <div class="win-body">
+      <div class="pills">
+        <span class="pill p1">Cybersecurity</span>
+        <span class="pill p4">Communication skills</span>
+        <span class="pill p2">Critical thinking</span>
+        <span class="pill p3">Patience</span>
+        <span class="pill p5">Business acumen</span>
+
+        <span class="pill p3">Software development</span>
+        <span class="pill p3">Python</span>
+        <span class="pill p3">C#</span>
+        <span class="pill p3">Swift</span>
+        <span class="pill p5">Problem solving</span>
+        <span class="pill p4">Cryptography</span>
+        <span class="pill p1">Network architecture</span>
+        <span class="pill p2">System hardening</span>
+
+        <span class="pill p4">Vulnerability management</span>
+        <span class="pill p3">Endpoint Security</span>
+        <span class="pill p1">Homelab</span>
+        <span class="pill p5">Virtual machining</span>
+        <span class="pill p2">IDS/IPS</span>
+
+        <span class="pill p1">SIEM</span>
+        <span class="pill p3">Containerization</span>
+        <span class="pill p2">Linux</span>
+        <span class="pill p4">Apple</span>
+        <span class="pill p4">Windows</span>
+        <span class="pill p5">Firewall configuration</span>
+        <span class="pill p3">Phishing detection</span>
+
+        <span class="pill p1">VLANs</span>
+        <span class="pill p5">Subnetting</span>
+        <span class="pill p3">CIS Benchmarks</span>
+        <span class="pill p4">Privileged Access Management</span>
+        <span class="pill p2">Active Directory</span>
+
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- PROJECTS WINDOW -->
+  <div class="win" id="win-projects" data-x="20" data-y="12" style="left:20%; top:12%; width:520px;">
+    <div class="titlebar"><div class="box" data-close="projects"></div><div class="lights"><div class="light close" data-close="projects"></div><div class="light min" data-min="projects"></div><div class="light max" data-max="projects"></div></div><div class="title">Projects</div></div>
+    <div class="win-body">
+      <div class="project">
+        <h4>kasperkluns</h4>
+        <p>A personal sneaker management app designed to track the buying and selling of my collection. Beyond simple inventory, it features a dedicated financial dashboard that calculates sales data to simplify VAT and tax reporting.</p>
+        <div><a class="project-link" href="https://github.com/kappertherapper/kasperkluns" target="_blank" rel="noopener">Link</a></div>
+      </div>
+      <div class="project">
+        <h4>bestphishingdetectoreverrr</h4>
+        <p>A lightweight browser extension that detects phishing sites in real time. It analyzes URLs for suspicious patterns and warns you before you land on something malicious.</p>
+        <div><a class="project-link" href="https://github.com/kappertherapper/bestphishingdetectoreverrr" target="_blank" rel="noopener">Link</a></div>
+      </div>
+      <div class="project">
+        <h4>kapslab (proxmox)</h4>
+        <p>A little homelab where i simulate, test, and validate various cybersecurity tools, network configurations, and software solutions in a controlled and isolated environment.</p>
+        <p>Everything from running different linux vms (kali, ubuntu etc.), metasploit, elastic SIEM and so on.</p>
+        <p>I also hosted my personal database and have tools like Pi-hole and Unbound installed for increased privacy and use Tailscale to access it all remotely.</p>
+      </div>
+      <div class="project">
+        <h4>hn digest</h4>
+        <p>A small GitHub Actions tool that turns Hacker News into a compact daily reads.</p>
+        <p>Fetches the top front-page stories from the HN Algolia API, and uses Mistral chat API to generate highlights and summaries.</p>
+        <div><a class="project-link" href="https://github.com/kappertherapper/hn-digest" target="_blank" rel="noopener">Link</a></div>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- LINKS WINDOW -->
+  <div class="win" id="win-links" data-x="66" data-y="14" style="left:66%; top:14%; width:300px;">
+    <div class="titlebar"><div class="box" data-close="links"></div><div class="lights"><div class="light close" data-close="links"></div><div class="light min" data-min="links"></div><div class="light max" data-max="links"></div></div><div class="title">Links</div></div>
+    <div class="win-body" style="padding:14px;">
+      <div class="link-list">
+        <a class="link-row" href="https://www.linkedin.com/in/kasperjonassen" target="_blank" rel="noopener">
+          <span class="link-ico li"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21H9z"/></svg></span>
+          <span class="link-txt"><span class="link-name">LinkedIn</span><span class="link-handle">in/kasperjonassen</span></span>
+          <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="link-row" href="https://www.instagram.com/kasperkage/" target="_blank" rel="noopener">
+          <span class="link-ico ig"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></span>
+          <span class="link-txt"><span class="link-name">Instagram</span><span class="link-handle">@kasperkage</span></span>
+          <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="link-row" href="https://github.com/kappertherapper" target="_blank" rel="noopener">
+          <span class="link-ico gh"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span>
+          <span class="link-txt"><span class="link-name">GitHub</span><span class="link-handle">@kappertherapper</span></span>
+          <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="link-row" href="https://tryhackme.com/p/kasperjonassen" target="_blank" rel="noopener">
+        <span class="link-ico thm" style="background:linear-gradient(180deg,#ffffff,#f3ecec);">
+        <svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="TryHackMe"><path fill="#A20606" d="M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0-4.107 4.5 4.525 4.525 0 0 0 4.52 4.52h6.761a.625.625 0 1 0 0-1.25H4.761a3.273 3.273 0 0 1-3.27-3.27A3.273 3.273 0 0 1 6.59 7.08a.625.625 0 0 0 .7-1.035 4.488 4.488 0 0 0-1.68-.69 5.223 5.223 0 0 1 5.096-4.104 5.221 5.221 0 0 1 5.174 4.57 4.489 4.489 0 0 0-.488.305.625.625 0 1 0 .731 1.013 3.245 3.245 0 0 1 1.912-.616 3.278 3.278 0 0 1 3.203 2.61.625.625 0 0 0 1.225-.251 4.533 4.533 0 0 0-4.428-3.61 4.54 4.54 0 0 0-.958.105C16.556 2.328 13.9 0 10.705 0zm5.192 10.64a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.054.514c0 .181.018.353.054.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .309-.296c.08-.124.137-.267.173-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.309-.291.917.917 0 0 0-.46-.108zm6.486 0a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.053.514c0 .181.017.353.053.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .31-.296c.078-.124.136-.267.172-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.308-.291.916.916 0 0 0-.461-.108zm-8.537.068l-.84.618.313.43.476-.368v1.877h.603v-2.557zm6.486 0l-.841.618.314.43.477-.368v1.877h.603v-2.557zm-4.435.445c.08 0 .143.028.193.084.05.057.087.127.114.21.026.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.028.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.248.248 0 0 1-.195-.086.584.584 0 0 1-.118-.209 1.245 1.245 0 0 1-.056-.27 2.645 2.645 0 0 1 0-.533c.01-.096.029-.186.056-.27a.583.583 0 0 1 .118-.209.25.25 0 0 1 .195-.084zm6.486 0c.08 0 .144.028.193.084.057.057.087.127.114.21.027.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.027.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.249.249 0 0 1-.195-.086.581.581 0 0 1-.117-.209 1.245 1.245 0 0 1-.056-.27 2.642 2.642 0 0 1 0-.533c.01-.096.028-.186.056-.27a.58.58 0 0 1 .117-.209.25.25 0 0 1 .195-.084zm-2.191 3.51a.93.93 0 0 0-.463.109.908.908 0 0 0-.312.291c-.08.122-.139.263-.175.426a2.383 2.383 0 0 0-.054.514c0 .18.018.353.054.516.036.164.094.308.175.432a.91.91 0 0 0 .312.296.92.92 0 0 0 .463.11c.18 0 .333-.037.46-.11a.892.892 0 0 0 .308-.296 1.32 1.32 0 0 0 .174-.432c.036-.163.054-.335.054-.516 0-.18-.018-.352-.054-.514a1.274 1.274 0 0 0-.174-.426.89.89 0 0 0-.309-.291.918.918 0 0 0-.46-.108zm-6.402.07l-.841.617.314.43.476-.369v1.878h.604v-2.557zm2.125 0l-.841.617.314.43.477-.369v1.878h.603v-2.557zm2.116 0l-.84.617.313.43.477-.369v1.878h.603v-2.557zm2.16.443c.08 0 .144.028.194.085a.605.605 0 0 1 .114.21c.026.083.044.172.053.269a2.639 2.639 0 0 1 0 .532 1.28 1.28 0 0 1-.053.27.585.585 0 0 1-.114.21.244.244 0 0 1-.193.085.25.25 0 0 1-.196-.085.589.589 0 0 1-.117-.21 1.245 1.245 0 0 1-.056-.27 2.597 2.597 0 0 1 0-.532c.01-.097.028-.186.056-.27a.589.589 0 0 1 .117-.209.249.249 0 0 1 .196-.085zm-6.729 3.073a.676.676 0 0 0-.335.078.661.661 0 0 0-.227.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.93.93 0 0 0 .127.313.65.65 0 0 0 .227.215c.092.053.204.08.335.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .225-.215c.057-.09.1-.194.125-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.931.931 0 0 0-.125-.31.658.658 0 0 0-.225-.21.667.667 0 0 0-.334-.08zm3.086 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.907.907 0 0 0-.127.31 1.69 1.69 0 0 0-.04.373c0 .131.013.256.04.375a.928.928 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.752 1.752 0 0 0 0-.748.94.94 0 0 0-.126-.31.657.657 0 0 0-.224-.21.667.667 0 0 0-.334-.08zm5.108 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.931.931 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08.13 0 .243-.027.334-.08a.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.943.943 0 0 0-.126-.31.657.657 0 0 0-.224-.21.668.668 0 0 0-.334-.08zm-6.658.05l-.61.448.227.311.346-.266v1.362h.438v-1.856zm3.068 0l-.61.448.227.311.346-.266v1.362h.438v-1.856zm5.108 0l-.611.448.228.311.346-.266v1.362h.438v-1.856zm-9.712.322c.058 0 .105.02.14.062a.421.421 0 0 1 .083.151.96.96 0 0 1 .04.196 1.932 1.932 0 0 1 0 .386.954.954 0 0 1-.04.197.421.421 0 0 1-.083.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.427.427 0 0 1-.085-.153.887.887 0 0 1-.041-.197 1.96 1.96 0 0 1 0-.386.893.893 0 0 1 .04-.196.42.42 0 0 1 .086-.151.181.181 0 0 1 .141-.062zm3.086 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.94.94 0 0 1 .04.196 1.906 1.906 0 0 1 0 .386.93.93 0 0 1-.04.197.421.421 0 0 1-.082.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.42.42 0 0 1-.086-.153.846.846 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.849.849 0 0 1 .041-.196.42.42 0 0 1 .086-.151.182.182 0 0 1 .141-.062zm5.108 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.92.92 0 0 1 .04.196 1.963 1.963 0 0 1 0 .386.943.943 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.061.18.18 0 0 1-.142-.06.437.437 0 0 1-.085-.153.95.95 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.959.959 0 0 1 .04-.196.47.47 0 0 1 .086-.151.181.181 0 0 1 .142-.062zm-1.684 1.814a.675.675 0 0 0-.336.079.66.66 0 0 0-.227.21.91.91 0 0 0-.127.31 1.731 1.731 0 0 0 0 .748.939.939 0 0 0 .127.314c.059.09.134.162.227.215.093.053.205.08.336.08a.66.66 0 0 0 .334-.08.648.648 0 0 0 .224-.215c.058-.09.1-.195.126-.314a1.737 1.737 0 0 0-.001-.747.928.928 0 0 0-.125-.31.65.65 0 0 0-.224-.211.668.668 0 0 0-.334-.079zm3.063 0a.676.676 0 0 0-.336.079.664.664 0 0 0-.227.21.906.906 0 0 0-.127.31 1.74 1.74 0 0 0 0 .748.936.936 0 0 0 .127.314.66.66 0 0 0 .227.215c.092.053.204.08.336.08a.654.654 0 0 0 .334-.08.648.648 0 0 0 .223-.215c.058-.09.1-.195.126-.314a1.74 1.74 0 0 0 0-.747.928.928 0 0 0-.126-.31.65.65 0 0 0-.223-.211.666.666 0 0 0-.334-.079zm-1.545.05l-.611.448.228.312.346-.267v1.363h.438v-1.856zm-1.518.323c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.91.91 0 0 1 .04.195 1.966 1.966 0 0 1 0 .387.951.951 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.06.18.18 0 0 1-.142-.06.428.428 0 0 1-.085-.152.914.914 0 0 1-.04-.197 1.96 1.96 0 0 1-.011-.195c0-.058.003-.122.01-.192a.923.923 0 0 1 .041-.195c.02-.06.048-.11.085-.152a.181.181 0 0 1 .142-.061zm3.063 0c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.94.94 0 0 1 .04.195 1.91 1.91 0 0 1 0 .387.93.93 0 0 1-.04.197.422.422 0 0 1-.083.152.175.175 0 0 1-.14.06.18.18 0 0 1-.141-.06.423.423 0 0 1-.085-.152.907.907 0 0 1-.04-.197 1.95 1.95 0 0 1 0-.387.915.915 0 0 1 .04-.195c.02-.06.048-.11.085-.152a.182.182 0 0 1 .142-.061zm-9.713.185a.465.465 0 0 0-.232.055.456.456 0 0 0-.157.146.627.627 0 0 0-.089.215 1.168 1.168 0 0 0-.027.259c0 .09.009.177.027.26a.648.648 0 0 0 .089.216c.04.063.093.112.157.149a.459.459 0 0 0 .232.056c.09 0 .168-.02.231-.056a.45.45 0 0 0 .156-.149.67.67 0 0 0 .087-.217 1.218 1.218 0 0 0 0-.518.647.647 0 0 0-.087-.215.448.448 0 0 0-.156-.146.458.458 0 0 0-.23-.055zm1.052.035l-.423.31.158.217.24-.185v.944h.303v-1.286zm-1.052.224c.04 0 .073.014.097.042a.284.284 0 0 1 .057.105.69.69 0 0 1 .028.136c.004.049.007.092.007.133 0 .04-.003.086-.007.135a.684.684 0 0 1-.028.136.285.285 0 0 1-.057.105.123.123 0 0 1-.097.043.125.125 0 0 1-.098-.043.298.298 0 0 1-.059-.105.612.612 0 0 1-.028-.136 1.39 1.39 0 0 1 0-.268.62.62 0 0 1 .028-.136.297.297 0 0 1 .06-.105.125.125 0 0 1 .097-.042zm3.775 1.394a.463.463 0 0 0-.232.054.452.452 0 0 0-.157.146.621.621 0 0 0-.088.214 1.19 1.19 0 0 0 0 .519.641.641 0 0 0 .088.217.46.46 0 0 0 .157.15.458.458 0 0 0 .232.054.454.454 0 0 0 .232-.055.45.45 0 0 0 .155-.149.664.664 0 0 0 .087-.217 1.189 1.189 0 0 0 0-.519.642.642 0 0 0-.087-.214.446.446 0 0 0-.155-.146.459.459 0 0 0-.232-.054zm1.052.034l-.423.31.158.216.24-.185v.945h.303V22.68zm-1.052.223c.04 0 .073.014.098.043a.3.3 0 0 1 .057.105.643.643 0 0 1 .027.135 1.31 1.31 0 0 1 0 .268.654.654 0 0 1-.027.137.307.307 0 0 1-.057.105.124.124 0 0 1-.098.042.125.125 0 0 1-.098-.042.293.293 0 0 1-.059-.105.618.618 0 0 1-.028-.137 1.364 1.364 0 0 1 0-.268.612.612 0 0 1 .028-.135.287.287 0 0 1 .06-.105.123.123 0 0 1 .097-.043z"/></svg>
+        </span>
+        <span class="link-txt"><span class="link-name">TryHackMe</span><span class="link-handle">@kasperjonassen</span></span>
+        <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="link-row" href="https://www.vinted.dk/member/161727811" target="_blank" rel="noopener">
+        <span class="link-ico" style="background:linear-gradient(180deg,#0fc4cd,#007782);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Vinted"><path d="M19.316 0c-.258 0-.571.217-1.415.953-.3.108-.627.027-1.008.613-2.15 3.09-3.825 14.648-5.255 17.984-.286-1.444-.885-10.837-1.116-13.41-.028-.477.027-1.076.027-1.43 0-2.368-.516-3.567-2.886-3.567-1.198 0-2.382.436-3.008 1.226-.299.408-.409.708-.409 1.443 0 4.915 1.171 12.973 2.478 18.228C7.132 23.688 8.603 24 9.99 24c.654 0 1.307-.081 2.233-.544 3.212-1.567 4.07-5.84 4.9-9.993.15-.749.899-4.37 1.253-6.275.476-2.6 1.02-5.54 1.347-6.617C19.833.245 19.63 0 19.317 0z"/></svg>
+        </span>
+        <span class="link-txt"><span class="link-name">Vinted</span><span class="link-handle">kasperjonassen</span></span>
+        <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="link-row" href="mailto:hej@kasper.fyi">
+          <span class="link-ico ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <span class="link-txt"><span class="link-name">Mail</span><span class="link-handle">hej@kasper.fyi</span></span>
+          <span class="link-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- CONTACT WINDOW -->
+  <div class="win" id="win-contact" data-x="34" data-y="48" style="left:34%; top:48%; width:360px;">
+    <div class="titlebar"><div class="box" data-close="contact"></div><div class="lights"><div class="light close" data-close="contact"></div><div class="light min" data-min="contact"></div><div class="light max" data-max="contact"></div></div><div class="title">Contact</div></div>
+    <div class="win-body" style="text-align:left;">
+      <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:18px;">
+        <div style="flex:0 0 auto;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="display:block;"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="var(--ink-soft)" stroke-width="1.8"/><path d="m4 7 8 6.5L20 7" stroke="var(--ink-soft)" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h3 style="margin:0 0 4px;">Contact</h3>
+          <p class="sub" style="margin:0; font-size:0.88rem;">Questions about something? I usually reply within a day.</p>
+        </div>
+      </div>
+      <div class="field"><label>Your name</label><input type="text" id="contact-name"></div>
+      <div class="field"><label>Your email</label><input type="email" id="contact-email"></div>
+      <div class="field"><label>Message</label><textarea id="contact-message" rows="5"></textarea></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:0.78rem; color:var(--ink-soft);">Goes to hej@kasper.fyi</span>
+        <button class="btn" id="contact-send">Send</button>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- CV WINDOW -->
+  <div class="win" id="win-cv" data-x="28" data-y="4" style="left:28%; top:4%; width:720px;">
+    <div class="titlebar"><div class="box" data-close="cv"></div><div class="lights"><div class="light close" data-close="cv"></div><div class="light min" data-min="cv"></div><div class="light max" data-max="cv"></div></div><div class="title">CV</div></div>
+    <div class="win-body">
+      <iframe src="cv_kasperjonassen.pdf" title="CV" style="width:100%; height:750px; border:1.5px solid var(--chrome-stripe); border-radius:10px; background:var(--white);"></iframe>
+      <div class="links" style="margin-top:14px;">
+        <a class="link-btn" href="cv_kasperjonassen.pdf" target="_blank" rel="noopener">Open in a new window</a>
+        <a class="link-btn" href="cv_kasperjonassen.pdf" download>Download CV</a>
+        <a class="link-btn" href="ansøgning_kasperjonassen.pdf" download>Download Application</a>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- SOCIALS WINDOW -->
+  <div class="win" id="win-socials" data-x="70" data-y="48" style="left:70%; top:48%; width:260px;">
+    <div class="titlebar"><div class="box" data-close="socials"></div><div class="lights"><div class="light close" data-close="socials"></div><div class="light min" data-min="socials"></div><div class="light max" data-max="socials"></div></div><div class="title">Socials</div></div>
+    <div class="win-body">
+      <p style="margin:4px 0;"><strong>GitHub</strong>: @kappertherapper</p>
+      <p style="margin:4px 0;"><strong>LinkedIn</strong>: kasperjonassen</p>
+      <p style="margin:4px 0;"><strong>Instagram</strong>: @kasperkage</p>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- SHORTCUTS WINDOW -->
+  <div class="win" id="win-shortcuts" data-x="18" data-y="46" style="left:18%; top:46%; width:340px;">
+    <div class="titlebar"><div class="box" data-close="shortcuts"></div><div class="lights"><div class="light close" data-close="shortcuts"></div><div class="light min" data-min="shortcuts"></div><div class="light max" data-max="shortcuts"></div></div><div class="title">Shortcuts</div></div>
+    <div class="win-body">
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">T</span></span><span class="kb-desc">Open a new text window</span></div>
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">W</span></span><span class="kb-desc">Close active window</span></div>
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">+</span><span class="kb-key">-</span></span><span class="kb-desc">Zoom in and out</span></div>
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">0</span></span><span class="kb-desc">Zoom back to normal</span></div>
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">Cmd/Ctrl</span><span class="kb-key">K</span></span><span class="kb-desc">Open Spotlight</span></div>
+      <div class="kb-row"><span class="kb-keys"><span class="kb-key">Esc</span></span><span class="kb-desc">Close dialog windows</span></div>
+      <p class="sub" style="font-size:0.8rem; margin-top:12px; margin-bottom:0; color:var(--ink-soft);">Double-click a title bar to maximize (do again to restore)</p>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- TRANSLATE WINDOW -->
+  <div class="win" id="win-translate" data-x="44" data-y="34" style="left:44%; top:34%; width:560px;">
+    <div class="titlebar"><div class="box" data-close="translate"></div><div class="lights"><div class="light close" data-close="translate"></div><div class="light min" data-min="translate"></div><div class="light max" data-max="translate"></div></div><div class="title">Translate (EN → DA)</div></div>
+    <div class="win-body" style="text-align:left;">
+      <div class="tr-grid">
+        <div class="tr-col">
+          <div class="tr-head"><span class="tr-lang">ENGLISH</span><span class="tr-count" id="translate-count">0/500</span></div>
+          <textarea id="translate-input" rows="5" maxlength="500" placeholder=""></textarea>
+        </div>
+        <div class="tr-col">
+          <div class="tr-head"><span class="tr-lang">DANISH</span><button class="tr-copy" id="translate-copy" type="button">Kopiér</button></div>
+          <textarea id="translate-output" rows="5" readonly tabindex="-1" placeholder=""></textarea>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button class="btn" id="translate-btn">Oversæt</button>
+      </div>
+    </div>
+    <div class="resize-handle"></div>
+  </div>
+
+  <!-- JOKE / TRASH DIALOG -->
+  <div class="win dialog" id="win-warning" data-x="35" data-y="35" style="left:35%; top:35%; width:320px;">
+    <div class="titlebar"><div class="box" data-close="warning"></div><div class="lights"><div class="light close" data-close="warning"></div></div><div class="title">System Warning</div></div>
+    <div class="win-body">
+      <div class="dialog-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="var(--ink-soft)" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="var(--ink-soft)" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="var(--ink-soft)"/></svg>
+      </div>
+      <p>Access denied. Requires root privileges, sorry :)</p>
+      <div class="dialog-actions"><button class="btn" data-close="warning">OK</button></div>
+    </div>
+  </div>
+
+  <!-- GENERIC ALERT -->
+  <div class="win dialog" id="win-alert" data-x="40" data-y="40" style="left:40%; top:40%; width:290px;">
+    <div class="titlebar"><div class="box" data-close="alert"></div><div class="lights"><div class="light close" data-close="alert"></div></div><div class="title">Alert</div></div>
+    <div class="win-body">
+      <p id="alert-text">Are you sure?</p>
+      <div class="dialog-actions"><button class="btn ghost" data-close="alert">OK</button></div>
+    </div>
+  </div>
+  <!-- NEW TEXT WINDOW DIALOG -->
+  <div class="win dialog" id="win-newtext" data-x="32" data-y="32" style="left:32%; top:32%; width:320px;">
+    <div class="titlebar"><div class="box" data-close="newtext"></div><div class="lights"><div class="light close" data-close="newtext"></div></div><div class="title">New Text Window</div></div>
+    <div class="win-body" style="text-align:left;">
+      <div class="field"><label>TITLE</label><input type="text" id="newtext-title" placeholder="Untitled"></div>
+      <div class="field"><label>TEXT</label><textarea id="newtext-body" placeholder="Write anything…" rows="5"></textarea></div>
+      <div class="dialog-actions">
+        <button class="btn ghost" data-close="newtext">Cancel</button>
+        <button class="btn" id="newtext-create">Create Window</button>
+      </div>
+    </div>
+  </div>
+  <footer class="sig">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C6 16 3.5 12.8 3.5 9.8A4.6 4.6 0 0 1 8 5a5 5 0 0 1 4 2.1A5 5 0 0 1 16 5a4.6 4.6 0 0 1 4.5 4.8c0 3-2.5 6.2-8.5 10.7Z" fill="#f2a8b8"/></svg>
+    remember to smile.
+  </footer>
+</div>
+
+<!-- DOCK: shows every open or minimized window -->
+<div id="dock"></div>
+
+<!-- SPOTLIGHT: search windows and links -->
+<div id="spotlight-overlay">
+  <div id="spotlight-panel">
+    <div id="spotlight-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="var(--ink-soft)" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="var(--ink-soft)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="spotlight-input" type="text" placeholder="Search windows and links…" autocomplete="off" spellcheck="false">
+      <span id="spotlight-hint">esc</span>
+    </div>
+    <div id="spotlight-results"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(sel, root){ return (root||document).querySelector(sel); }
+  function $all(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
+
+  let zTop = 100;
+  let activeWin = "about";
+  const minimized = new Set();
+
+  /* ---------- CLOCK ---------- */
+  function tickClock(){
+    const d = new Date();
+    let h = d.getHours(), m = d.getMinutes();
+    const ampm = h>=12 ? "PM":"AM";
+    h = h%12; if(h===0) h=12;
+    const str = h+":"+String(m).padStart(2,"0")+" "+ampm;
+    $("#clock").textContent = str;
+  }
+  tickClock(); setInterval(tickClock, 1000*15);
+
+  /* ---------- MENU BAR ---------- */
+  $all(".menu-item[data-menu]").forEach(item=>{
+    item.addEventListener("click", e=>{
+      const wasOpen = item.classList.contains("open");
+      $all(".menu-item.open").forEach(m=>m.classList.remove("open"));
+      if(!wasOpen) item.classList.add("open");
+      e.stopPropagation();
+    });
+  });
+  document.addEventListener("click", ()=> $all(".menu-item.open").forEach(m=>m.classList.remove("open")));
+
+  $all(".menu-dropdown .row[data-open]").forEach(row=>{
+    row.addEventListener("click", ()=> openWin(row.dataset.open));
+  });
+  $("#close-all").addEventListener("click", ()=> $all(".win.open").forEach(w=> closeWin(w.id.replace("win-",""))));
+  $all(".menu-dropdown .row[data-close-active]").forEach(row=> row.addEventListener("click", ()=> closeWin(activeWin)));
+  $("#quit-row").addEventListener("click", ()=> showAlert(QUIT_MSG));
+  $("#restart-row").addEventListener("click", ()=> showAlert("Restarting… (just kidding, keep looking around)"));
+  $("#shutdown-row").addEventListener("click", ()=> showAlert("This computer is a website. It cannot be shut down."));
+  $("#spotlight").addEventListener("click", openSpotlight);
+  $("#reset-layout").addEventListener("click", resetLayout);
+  $("#zoom-in").addEventListener("click", ()=> setZoom(zoomLevel+0.1));
+  $("#zoom-out").addEventListener("click", ()=> setZoom(zoomLevel-0.1));
+  $("#zoom-actual").addEventListener("click", ()=> setZoom(1));
+  $("#toggle-hacker").addEventListener("click", toggleHacker);
+  $("#menu-contact-btn").addEventListener("click", ()=> openWin("contact"));
+  $("#contact-send").addEventListener("click", ()=>{
+    const name = $("#contact-name").value.trim();
+    const email = $("#contact-email").value.trim();
+    const msg = $("#contact-message").value.trim();
+    const subject = encodeURIComponent(name ? "Besked fra " + name : "Besked fra hjemmesiden");
+    let bodyLines = [];
+    if(msg) bodyLines.push(msg);
+    bodyLines.push("");
+    if(name) bodyLines.push("Navn: " + name);
+    if(email) bodyLines.push("Email: " + email);
+    const body = encodeURIComponent(bodyLines.join("\n"));
+    window.location.href = "mailto:hej@kasper.fyi?subject=" + subject + "&body=" + body;
+  });
+  $("#new-text-window").addEventListener("click", ()=> openWin("newtext"));
+  $("#newtext-create").addEventListener("click", createTextWindow);
+
+  /* ---------- TRANSLATE ---------- */
+  const translateBtn = $("#translate-btn");
+  if(translateBtn){
+    const input = $("#translate-input");
+    const output = $("#translate-output");
+    const countEl = $("#translate-count");
+    const copyBtn = $("#translate-copy");
+
+    input.addEventListener("input", ()=>{ if(countEl) countEl.textContent = input.value.length+"/500"; });
+    input.addEventListener("keydown", e=>{
+      if(e.key==="Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); translateBtn.click(); }
+    });
+
+    if(copyBtn){
+      copyBtn.addEventListener("click", async ()=>{
+        const text = output.value;
+        if(!text) return;
+        let ok = false;
+        try{ await navigator.clipboard.writeText(text); ok = true; }
+        catch(err){
+          try{ output.focus(); output.select(); ok = document.execCommand("copy"); }catch(e2){ ok = false; }
+        }
+        const old = copyBtn.textContent;
+        copyBtn.textContent = ok ? "Kopieret!" : "Kunne ikke kopiere";
+        copyBtn.classList.add("tr-done");
+        setTimeout(()=>{ copyBtn.textContent = old; copyBtn.classList.remove("tr-done"); }, 1600);
+      });
+    }
+
+    translateBtn.addEventListener("click", async ()=>{
+      const text = input.value.trim();
+      if(!text) return;
+      output.value = "";
+      translateBtn.disabled = true;
+      translateBtn.textContent = "Oversætter…";
+      try{
+        const res = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|da");
+        let data = null;
+        try{ data = await res.json(); }catch(err){ data = null; }
+        const translated = data && data.responseData && data.responseData.translatedText;
+        const status = String((data && data.responseStatus) || "");
+        if(res.status===429 || res.status===403 || status==="429" || status==="403"){
+          output.value = "Dagens gratis oversættelser hos MyMemory er brugt op. Prøv igen i morgen.";
+        }else if(!res.ok || !translated){
+          output.value = "Kunne ikke hente oversættelsen lige nu. Prøv igen om et øjeblik.";
+        }else if(/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE TEXT/i.test(translated)){
+          output.value = "Tjenesten afviste teksten. Prøv en kortere tekst, eller vent lidt og prøv igen.";
+        }else{
+          output.value = translated;
+        }
+      }catch(err){
+        output.value = "Fejl: kunne ikke kontakte oversættelsestjenesten. Tjek din forbindelse og prøv igen.";
+      }finally{
+        translateBtn.disabled = false;
+        translateBtn.textContent = "Oversæt";
+      }
+    });
+  }
+
+  function toggleHacker(){
+    const on = document.documentElement.classList.toggle("hacker");
+    $("#toggle-hacker").textContent = on ? "Hacker Mode Off" : "Hacker Mode";
+  }
+
+  /* ---------- DARK MODE (install icon) ---------- */
+  function leopardOn(){
+    return document.documentElement.classList.contains("leopard");
+  }
+  function setLeopard(on){
+    document.documentElement.classList.toggle("leopard", on);
+    $("#installer-label").textContent = on ? "Light Mode" : "Dark Mode";
+    try{ localStorage.setItem("kasper-leopard", on ? "1" : "0"); }catch(err){}
+  }
+  const installer = $("#icon-installer");
+  installer.addEventListener("click", ()=>{
+    if(installer.dataset.justDragged === "1"){
+      installer.dataset.justDragged = "";
+      return;
+    }
+    $all(".icon").forEach(i=>i.classList.remove("selected"));
+    installer.classList.add("selected");
+  });
+  installer.addEventListener("dblclick", ()=>{
+    setLeopard(!leopardOn());
+  });
+  try{
+    const saved = localStorage.getItem("kasper-leopard");
+    // default to dark mode, but respect an explicit saved choice
+    setLeopard(saved === null ? true : saved === "1");
+  }catch(err){
+    setLeopard(true);
+  }
+
+  /* ---------- ZOOM ---------- */
+  let zoomLevel = 1;
+  function setZoom(level){
+    zoomLevel = Math.min(1.5, Math.max(0.6, Math.round(level*10)/10));
+    const desktop = $("#desktop");
+    desktop.style.transform = `scale(${zoomLevel})`;
+    desktop.style.transformOrigin = "top left";
+    desktop.style.width = (100/zoomLevel)+"%";
+    desktop.style.height = (100/zoomLevel)+"%";
+  }
+
+  /* ---------- TEXT WINDOWS ---------- */
+  let textWinCount = 0;
+  function createTextWindow(){
+    const titleVal = $("#newtext-title").value.trim() || "Untitled";
+    const bodyVal = $("#newtext-body").value.trim() || "(empty)";
+    textWinCount += 1;
+    const id = "text-"+textWinCount;
+
+    const win = document.createElement("div");
+    win.className = "win open";
+    win.id = "win-"+id;
+    const offset = (textWinCount % 6) * 3;
+    win.style.left = (24+offset)+"%";
+    win.style.top = (24+offset)+"%";
+    win.style.width = "320px";
+    win.innerHTML = `
+      <div class="titlebar"><div class="box" data-close="${id}"></div><div class="lights"><div class="light close" data-close="${id}"></div><div class="light min" data-min="${id}"></div><div class="light max" data-max="${id}"></div></div><div class="title">${escapeHtml(titleVal)}</div></div>
+      <div class="win-body"><p style="white-space:pre-wrap; margin:0;">${escapeHtml(bodyVal)}</p></div>
+      <div class="resize-handle"></div>
+    `;
+    $("#desktop").appendChild(win);
+    $all("[data-close]", win).forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); closeWin(id); }));
+    $all("[data-min]", win).forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); minimizeWin(id); }));
+    $all("[data-max]", win).forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); maximizeWin(id); }));
+    win.addEventListener("mousedown", ()=> focusWin(id));
+    makeDraggable(win);
+    makeResizable(win);
+
+    $("#newtext-title").value = "";
+    $("#newtext-body").value = "";
+    closeWin("newtext");
+    openWin(id);
+  }
+  function escapeHtml(str){
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  /* ---------- WINDOW MANAGEMENT ---------- */
+  function openWin(name){
+    const win = $("#win-"+name);
+    if(!win) return;
+    win.classList.add("open");
+    win.style.display = "flex";
+    minimized.delete(name);
+    focusWin(name);
+  }
+  function closeWin(name){
+    const win = $("#win-"+name);
+    if(!win) return;
+    win.classList.remove("open");
+    win.style.display = "none";
+    minimized.delete(name);
+    refreshDock();
+  }
+  function minimizeWin(name){
+    const win = $("#win-"+name);
+    if(!win || !win.classList.contains("open")) return;
+    win.style.display = "none";
+    minimized.add(name);
+    refreshDock();
+  }
+  function maximizeWin(name){
+    const win = $("#win-"+name);
+    if(!win || !win.classList.contains("open")) return;
+    if(win.dataset.maxed === "1"){
+      win.style.left = win.dataset.prevLeft;
+      win.style.top = win.dataset.prevTop;
+      win.style.width = win.dataset.prevW;
+      win.style.height = win.dataset.prevH;
+      win.dataset.maxed = "";
+    }else{
+      win.dataset.prevLeft = win.style.left;
+      win.dataset.prevTop = win.style.top;
+      win.dataset.prevW = win.style.width;
+      win.dataset.prevH = win.style.height;
+      const pad = 12;
+      const bottomClear = 56;
+      win.style.left = pad+"px";
+      win.style.top = (30+pad)+"px";
+      win.style.width = "calc(100vw - "+(pad*2)+"px)";
+      win.style.height = "calc(100vh - "+(30+pad+bottomClear)+"px)";
+      win.dataset.maxed = "1";
+    }
+    focusWin(name);
+  }
+  function focusWin(name){
+    const win = $("#win-"+name);
+    if(!win) return;
+    $all(".win").forEach(w=>w.classList.remove("active"));
+    win.classList.add("active");
+    zTop += 1;
+    win.style.zIndex = zTop;
+    activeWin = name;
+    refreshDock();
+  }
+  function resetLayout(){
+    $all(".win[data-x]").forEach(w=>{
+      w.style.left = w.dataset.origLeft || (w.dataset.x+"%");
+      w.style.top = w.dataset.origTop || (w.dataset.y+"%");
+      w.style.width = w.dataset.origW || "";
+      w.style.height = "";
+      w.dataset.maxed = "";
+    });
+    setZoom(1);
+  }
+
+  $all("[data-close]").forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); closeWin(el.dataset.close); }));
+  $all("[data-min]").forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); minimizeWin(el.dataset.min); }));
+  $all("[data-max]").forEach(el=> el.addEventListener("click", e=>{ e.stopPropagation(); maximizeWin(el.dataset.max); }));
+  $all(".win").forEach(win=> win.addEventListener("mousedown", ()=> focusWin(win.id.replace("win-",""))));
+
+  /* desktop icons */
+  function initIconDragging(){
+    const icons = $all(".icon");
+    // measure every icon's position BEFORE any of them leave the flex flow —
+    // otherwise removing one shifts the rest and their rects come out wrong
+    const rects = icons.map(icon => icon.getBoundingClientRect());
+
+    icons.forEach((icon, i)=>{
+      const rect = rects[i];
+      icon.style.position = "fixed";
+      icon.style.left = rect.left+"px";
+      icon.style.top = rect.top+"px";
+      icon.style.margin = "0";
+      icon.style.zIndex = "1";
+
+      let dragging=false, moved=false, offX=0, offY=0, startX=0, startY=0;
+
+      icon.addEventListener("mousedown", e=>{
+        dragging = true; moved = false;
+        const r = icon.getBoundingClientRect();
+        offX = e.clientX - r.left; offY = e.clientY - r.top;
+        startX = e.clientX; startY = e.clientY;
+        icon.classList.add("dragging");
+        icon.style.zIndex = "3";
+        e.preventDefault();
+      });
+      window.addEventListener("mousemove", e=>{
+        if(!dragging) return;
+        if(Math.abs(e.clientX-startX) > 4 || Math.abs(e.clientY-startY) > 4) moved = true;
+        icon.style.left = Math.max(0, e.clientX-offX)+"px";
+        icon.style.top = Math.max(30, e.clientY-offY)+"px";
+      });
+      window.addEventListener("mouseup", ()=>{
+        if(!dragging) return;
+        dragging = false;
+        icon.classList.remove("dragging");
+        icon.style.zIndex = "1";
+        if(moved) icon.dataset.justDragged = "1";
+      });
+
+      icon.addEventListener("touchstart", e=>{
+        const t = e.touches[0];
+        dragging = true; moved = false;
+        const r = icon.getBoundingClientRect();
+        offX = t.clientX - r.left; offY = t.clientY - r.top;
+        startX = t.clientX; startY = t.clientY;
+        icon.classList.add("dragging");
+      }, {passive:true});
+      window.addEventListener("touchmove", e=>{
+        if(!dragging) return;
+        const t = e.touches[0];
+        if(Math.abs(t.clientX-startX) > 4 || Math.abs(t.clientY-startY) > 4) moved = true;
+        icon.style.left = Math.max(0, t.clientX-offX)+"px";
+        icon.style.top = Math.max(30, t.clientY-offY)+"px";
+      }, {passive:true});
+      window.addEventListener("touchend", ()=>{
+        if(!dragging) return;
+        dragging = false;
+        icon.classList.remove("dragging");
+        if(moved) icon.dataset.justDragged = "1";
+      });
+    });
+  }
+  initIconDragging();
+
+  $all(".icon[data-open]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      if(el.dataset.justDragged === "1"){
+        el.dataset.justDragged = "";
+        return;
+      }
+      if(el.classList.contains("icon")){
+        $all(".icon").forEach(i=>i.classList.remove("selected"));
+        el.classList.add("selected");
+      }
+      openWin(el.dataset.open);
+    });
+  });
+
+  /* ---------- ALERT ---------- */
+  function showAlert(text){
+    $("#alert-text").textContent = text;
+    openWin("alert");
+  }
+
+  /* ---------- DRAGGING ---------- */
+  function makeDraggable(win){
+    const bar = win.querySelector(".titlebar");
+    let offX=0, offY=0, dragging=false;
+    function unmaxOnDrag(clientX, clientY){
+      if(win.dataset.maxed !== "1") return;
+      // dragging a maximized window pops it back to its original size first,
+      // keeping the cursor at the same relative spot, like a real OS
+      const r = win.getBoundingClientRect();
+      const fracX = Math.min(1, Math.max(0, (clientX - r.left)/Math.max(1, r.width)));
+      const fracY = Math.min(1, Math.max(0, (clientY - r.top)/Math.max(1, r.height)));
+      win.style.left = win.dataset.prevLeft;
+      win.style.top = win.dataset.prevTop;
+      win.style.width = win.dataset.prevW || "";
+      win.style.height = win.dataset.prevH || "";
+      win.dataset.maxed = "";
+      const r2 = win.getBoundingClientRect();
+      offX = r2.width * fracX;
+      offY = r2.height * fracY;
+    }
+    bar.addEventListener("mousedown", e=>{
+      if(e.target.classList.contains("box") || e.target.closest(".lights")) return;
+      // note: do NOT clear dataset.maxed here — a double-click must still see
+      // the maximized state so the second dblclick restores the original size
+      dragging = true;
+      const rect = win.getBoundingClientRect();
+      offX = e.clientX - rect.left; offY = e.clientY - rect.top;
+      win.style.left = rect.left/zoomLevel+"px"; win.style.top = rect.top/zoomLevel+"px";
+      focusWin(win.id.replace("win-",""));
+      e.preventDefault();
+    });
+    bar.addEventListener("touchstart", e=>{
+      const t = e.touches[0];
+      dragging = true;
+      const rect = win.getBoundingClientRect();
+      offX = t.clientX - rect.left; offY = t.clientY - rect.top;
+      focusWin(win.id.replace("win-",""));
+    }, {passive:true});
+    // double-click the titlebar toggles maximize, like a real OS
+    bar.addEventListener("dblclick", e=>{
+      if(e.target.classList.contains("box") || e.target.closest(".lights")) return;
+      maximizeWin(win.id.replace("win-",""));
+    });
+    window.addEventListener("mousemove", e=>{
+      if(!dragging) return;
+      unmaxOnDrag(e.clientX, e.clientY);
+      win.style.left = Math.max(0, e.clientX-offX)/zoomLevel+"px";
+      win.style.top = Math.max(30, e.clientY-offY)/zoomLevel+"px";
+    });
+    window.addEventListener("touchmove", e=>{
+      if(!dragging) return;
+      const t = e.touches[0];
+      unmaxOnDrag(t.clientX, t.clientY);
+      win.style.left = Math.max(0, t.clientX-offX)/zoomLevel+"px";
+      win.style.top = Math.max(30, t.clientY-offY)/zoomLevel+"px";
+    }, {passive:true});
+    window.addEventListener("mouseup", ()=> dragging=false);
+    window.addEventListener("touchend", ()=> dragging=false);
+  }
+  $all(".win").forEach(makeDraggable);
+
+  /* ---------- RESIZING ---------- */
+  function makeResizable(win){
+    const handle = win.querySelector(".resize-handle");
+    if(!handle) return;
+    let resizing=false, startX,startY,startW,startH;
+    handle.addEventListener("mousedown", e=>{
+      resizing = true;
+      const rect = win.getBoundingClientRect();
+      startX=e.clientX; startY=e.clientY; startW=rect.width; startH=rect.height;
+      e.preventDefault(); e.stopPropagation();
+    });
+    window.addEventListener("mousemove", e=>{
+      if(!resizing) return;
+      win.style.width = Math.max(240, (startW + (e.clientX-startX))/zoomLevel)+"px";
+      win.style.height = Math.max(140, (startH + (e.clientY-startY))/zoomLevel)+"px";
+    });
+    window.addEventListener("mouseup", ()=> resizing=false);
+  }
+  $all(".win").forEach(makeResizable);
+
+  /* ---------- DOCK ---------- */
+  const dock = $("#dock");
+  function refreshDock(){
+    dock.innerHTML = "";
+    $all(".win").forEach(w=>{
+      const name = w.id.replace("win-","");
+      // skip utility dialogs; only real windows belong in the dock
+      if(name==="alert" || name==="newtext" || name==="warning") return;
+      const isOpen = w.classList.contains("open") || minimized.has(name);
+      if(!isOpen) return;
+      const titleEl = w.querySelector(".title");
+      const title = titleEl ? titleEl.textContent : name;
+      const item = document.createElement("div");
+      item.className = "dock-item"
+        + (name===activeWin && !minimized.has(name) ? " active" : "")
+        + (minimized.has(name) ? " minned" : "");
+      item.innerHTML = '<span class="dock-dot"></span><span class="dock-label">'+escapeHtml(title)+'</span>';
+      item.title = minimized.has(name) ? title+" (minimized) - click to restore" : title+" - click to focus, click again to minimize";
+      item.addEventListener("click", ()=>{
+        if(minimized.has(name)){ openWin(name); }
+        else if(name===activeWin){ minimizeWin(name); }
+        else{ focusWin(name); }
+      });
+      dock.appendChild(item);
+    });
+  }
+
+  /* ---------- SPOTLIGHT ---------- */
+  const spotOverlay = $("#spotlight-overlay");
+  const spotInput = $("#spotlight-input");
+  const spotResults = $("#spotlight-results");
+  let spotList = [];
+  let spotCurrent = [];
+  let spotSel = 0;
+
+  function spotBuild(){
+    spotList = [];
+    $all(".win").forEach(w=>{
+      const name = w.id.replace("win-","");
+      if(name==="alert" || name==="newtext" || name==="warning") return;
+      const titleEl = w.querySelector(".title");
+      spotList.push({ kind:"Window", label:(titleEl ? titleEl.textContent : name), run:()=> openWin(name) });
+    });
+    $all("#win-links a.link-row").forEach(a=>{
+      const nm = a.querySelector(".link-name");
+      const hd = a.querySelector(".link-handle");
+      const label = (nm ? nm.textContent : "Link") + (hd ? " - "+hd.textContent : "");
+      const href = a.href;
+      spotList.push({ kind:"Link", label:label, run:()=> window.open(href, "_blank", "noopener") });
+    });
+  }
+  function openSpotlight(){
+    spotBuild();
+    spotOverlay.classList.add("open");
+    spotInput.value = "";
+    spotRender();
+    setTimeout(()=> spotInput.focus(), 0);
+  }
+  function closeSpotlight(){
+    spotOverlay.classList.remove("open");
+    spotInput.blur();
+  }
+  function spotDrawSel(){
+    $all(".spot-row", spotResults).forEach((r, i)=> r.classList.toggle("sel", i===spotSel));
+  }
+  function spotRun(it){ closeSpotlight(); it.run(); }
+  function spotRender(){
+    const q = spotInput.value.trim().toLowerCase();
+    let list = q ? spotList.filter(it=> it.label.toLowerCase().includes(q)) : spotList;
+    list = list.slice(0, 12);
+    spotCurrent = list;
+    spotSel = 0;
+    spotResults.classList.add("has");
+    spotResults.innerHTML = "";
+    if(list.length===0){
+      spotResults.innerHTML = '<div class="spot-empty">No matches. Try "projects" or "github".</div>';
+      return;
+    }
+    list.forEach((it, i)=>{
+      const row = document.createElement("div");
+      row.className = "spot-row";
+      row.innerHTML = '<span class="spot-label">'+escapeHtml(it.label)+'</span><span class="spot-kind">'+it.kind+'</span>';
+      row.addEventListener("mouseenter", ()=>{ spotSel = i; spotDrawSel(); });
+      row.addEventListener("click", ()=> spotRun(it));
+      spotResults.appendChild(row);
+    });
+    spotDrawSel();
+  }
+  spotInput.addEventListener("input", spotRender);
+  spotInput.addEventListener("keydown", e=>{
+    if(e.key==="ArrowDown"){
+      e.preventDefault();
+      if(spotCurrent.length){ spotSel = (spotSel+1)%spotCurrent.length; spotDrawSel(); }
+    }else if(e.key==="ArrowUp"){
+      e.preventDefault();
+      if(spotCurrent.length){ spotSel = (spotSel-1+spotCurrent.length)%spotCurrent.length; spotDrawSel(); }
+    }else if(e.key==="Enter"){
+      if(spotCurrent[spotSel]) spotRun(spotCurrent[spotSel]);
+    }else if(e.key==="Escape"){
+      closeSpotlight();
+    }
+  });
+  spotOverlay.addEventListener("mousedown", e=>{ if(e.target===spotOverlay) closeSpotlight(); });
+
+  /* ---------- KEYBOARD SHORTCUTS ----------
+     Menu labels show plain keys (T, W, +, -, 0) because the browser eats
+     Cmd/Ctrl+T, W and Q before the page ever sees them. The modifier combos
+     are still handled here as best-effort aliases where the browser passes
+     them through (and Cmd/Ctrl+K opens Spotlight, which no browser reserves). */
+  const QUIT_MSG = "Nice try. This desktop never quits, it is a website, not an OS.";
+  function openTextDialog(){
+    openWin("newtext");
+    setTimeout(()=>{ const el = $("#newtext-title"); if(el) el.focus(); }, 0);
+  }
+  document.addEventListener("keydown", e=>{
+    const targ = e.target;
+    const typing = !!(targ && (targ.tagName==="INPUT" || targ.tagName==="TEXTAREA" || targ.isContentEditable));
+
+    // modifier combos: Cmd/Ctrl (+ optional shift) variants
+    if(e.metaKey || e.ctrlKey){
+      const k = e.key.toLowerCase();
+      if(k==="t"){ e.preventDefault(); openTextDialog(); }
+      else if(k==="w"){ e.preventDefault(); if(!typing) closeWin(activeWin); }
+      else if(k==="k"){ e.preventDefault(); if(!spotOverlay.classList.contains("open")) openSpotlight(); }
+      else if(e.key==="+" || e.key==="="){ e.preventDefault(); setZoom(zoomLevel+0.1); }
+      else if(e.key==="-" || e.key==="_"){ e.preventDefault(); setZoom(zoomLevel-0.1); }
+      else if(e.key==="0"){ e.preventDefault(); setZoom(1); }
+      return;
+    }
+
+    if(e.key==="Escape"){
+      $all(".menu-item.open").forEach(m=> m.classList.remove("open"));
+      if(spotOverlay.classList.contains("open")){ closeSpotlight(); return; }
+      if(typing) return;
+      // Escape closes open dialogs, like a real OS alert
+      $all(".win.dialog.open").forEach(w=> closeWin(w.id.replace("win-","")));
+      return;
+    }
+
+    if(typing || e.altKey || e.key.length!==1) return;
+    switch(e.key){
+      case "t": case "T": openTextDialog(); break;
+      case "w": case "W": closeWin(activeWin); break;
+      case "+": case "=": setZoom(zoomLevel+0.1); break;
+      case "-": case "_": setZoom(zoomLevel-0.1); break;
+      case "0": setZoom(1); break;
+    }
+  });
+
+  /* ---------- INIT ---------- */
+  focusWin("about");
+  // remember each window's original inline position/width so Reset Layout restores them
+  $all(".win[data-x]").forEach(w=>{
+    w.dataset.origLeft = w.style.left;
+    w.dataset.origTop = w.style.top;
+    w.dataset.origW = w.style.width;
+  });
+
+  /* ---------- DEEP LINKING (e.g. index.html#cv opens the CV window) ---------- */
+  function openFromHash(){
+    const name = location.hash.replace("#","").trim();
+    if(name && $("#win-"+name)){
+      openWin(name);
+    }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="Q0a4W9tG1VrbrgFcEQNC6Q==" data-cf-beacon='{"version":"2024.11.0","token":"36b4216ae2dc4d5488c249161e71fe1e","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
